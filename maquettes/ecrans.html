@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelium, maquette des écrans de la mission 1</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #8d8a96; font-family: "Segoe UI", Roboto, sans-serif; padding: 24px; }
+  .planche { display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; }
+  .legende { text-align: center; font-weight: 600; margin-bottom: 10px; color: #15131f; }
+  .tel { width: 360px; height: 740px; padding: 28px 18px 18px; border-radius: 28px; overflow: hidden;
+         display: flex; flex-direction: column; background: var(--fond); color: var(--texte); }
+  .sombre { --fond: #15131f; --texte: #f4f0e6; --doux: #aaa4bd; --titre: #ffd23f; --ombre: #b0412f; --bandeau: #242033; }
+  .clair  { --fond: #f3ecdc; --texte: #2a2438; --doux: #665e75; --titre: #c23b2e; --ombre: #f0b429; --bandeau: #e4dac4; }
+  svg { display: block; shape-rendering: crispEdges; }
+  .haut { display: flex; justify-content: space-between; color: var(--doux); }
+  .titre { margin: 22px auto 8px; }
+  .sous { text-align: center; font-size: 15px; color: var(--doux); margin-bottom: 24px; }
+  .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .bloc { height: 142px; background: var(--c); color: #fff; display: flex; flex-direction: column;
+          align-items: center; justify-content: center; gap: 14px;
+          box-shadow: inset 0 -8px 0 rgba(0,0,0,.28), inset 0 4px 0 rgba(255,255,255,.28);
+          clip-path: polygon(0 12px, 4px 12px, 4px 4px, 12px 4px, 12px 0,
+            calc(100% - 12px) 0, calc(100% - 12px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 12px, 100% 12px,
+            100% calc(100% - 12px), calc(100% - 4px) calc(100% - 12px), calc(100% - 4px) calc(100% - 4px), calc(100% - 12px) calc(100% - 4px), calc(100% - 12px) 100%,
+            12px 100%, 12px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 12px), 0 calc(100% - 12px)); }
+  .large { grid-column: 1 / -1; flex-direction: row; gap: 22px; height: 112px; }
+  .bandeau { margin-top: auto; background: var(--bandeau); color: var(--doux); text-align: center; font-size: 14px; padding: 11px; }
+  .planche { max-width: 1160px; margin: 0 auto; }
+  .tete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; color: var(--doux); } .tete i { width: 18px; }
+  .btn { height: 92px; gap: 6px; } small { font-size: 14px; }
+  .sep { text-align: center; color: var(--doux); font-size: 15px; margin: 22px 0 8px; }
+  .ligne { display: flex; justify-content: space-between; align-items: center; font-size: 15px; } .ligne span { color: var(--doux); }
+  .boite { background: var(--bandeau); padding: 15px 14px; margin-bottom: 8px; }
+  .regl { margin-bottom: 22px; font-size: 15px; } .choix { display: flex; margin-top: 8px; background: var(--bandeau); padding: 4px; }
+  .choix span { flex: 1; text-align: center; padding: 12px 2px; color: var(--doux); } .choix .on { background: var(--titre); color: var(--fond); font-weight: 700; }
+  .carteStat { height: 76px; flex-direction: row; justify-content: flex-start; padding: 0 16px; } .carteStat em { margin-left: auto; }
+  .tab { padding: 10px 6px 18px; } .tab .ligne { padding: 6px 0; }
+  .jeuD { background: #c4c6ce; padding: 14px 14px; align-items: center; }
+  .barreD { width: 324px; display: flex; justify-content: space-between; align-items: center; background: #b2b5bf; padding: 6px; margin-bottom: 10px; box-shadow: inset 3px 3px 0 #80848f, inset -3px -3px 0 #fff; }
+  .led { background: #1b1726; padding: 0 8px 6px; } .face { padding: 5px; background: #c4c6ce; box-shadow: inset 3px 3px 0 #fff, inset -3px -3px 0 #80848f; }
+  .champ { display: grid; } .c { background: #c4c6ce; display: flex; align-items: center; justify-content: center; box-shadow: inset var(--b) var(--b) 0 #fff, inset calc(-1*var(--b)) calc(-1*var(--b)) 0 #80848f; }
+  .ouv { background: #d3d5dc; box-shadow: inset 1px 1px 0 #a3a7b2; } .ouv svg { transform: translate(6%, -10%); }
+  .jeuS { background: #1f7a45; color: #fff; padding: 20px 8px 14px; }
+  .barreS { display: flex; justify-content: space-between; padding: 0 12px 16px; font-size: 13px; }
+  .rang, .tapis { display: grid; grid-template-columns: repeat(7, 46px); gap: 3.6px; margin-bottom: 22px; }
+  .carte { position: relative; width: 46px; height: 72px; background: #fff; border: 2px solid #1b1726; clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px)); }
+  .coin { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 3px; height: 21px; } .mil { display: flex; justify-content: center; margin-top: 8px; }
+  .dos { background: repeating-conic-gradient(#cb3f63 0 25%, #a52e4d 0 50%) 0 0 / 8px 8px; box-shadow: inset 0 0 0 3px #fff; }
+  .vide { background: #1a673a; border-color: #155530; display: flex; align-items: center; justify-content: center; } .vide svg { opacity: .35; }
+  .defausse .carte:not(:last-child) .mil { display: none; }
+  .col, .defausse { position: relative; } .defausse { grid-column: span 2; } .col .carte, .defausse .carte { position: absolute; }
+  .bas { margin-top: auto; display: flex; justify-content: center; } .bas span { display: flex; gap: 10px; align-items: center; background: #155530; padding: 10px 22px; }
+</style>
+</head>
+<body>
+<div class="planche" id="planche"></div>
+<script>
+const COUL = { K:'#1b1726', W:'#ffffff', R:'#d8343f', G:'#1f7a45', Y:'#ffd23f', S:'#b9bfcc', D:'#6d7488' };
+
+// Dessins originaux, 16 colonnes ; un caractère = un gros pixel
+const LOGOS = {
+  solitaire: [
+    '..KKKKKKKK......','.KWWWWWWWWK.....','.KWRWWWWWWK.....','.KWWWWWWKKKKKKK.',
+    '.KWWWWWKWWWWWWWK','.KWWWWWKWKWWWWWK','.KWWWWWKWWWWWWWK','.KWWWWWKWWRWRWWK',
+    '.KWWWWWKWRRRRRWK','.KWWWWWKWRRRRRWK','.KWWWWWKWWRRRWWK','.KWWWWWKWWWRWWWK',
+    '..KKKKKKWWWWWWWK','.......KWWWWWKWK','.......KWWWWWWWK','........KKKKKKK.'],
+  demineur: [
+    '...........YY...','..........K..Y..','.........K....R.','.......KKK......',
+    '.....KKKKKKK....','....KKKKKKKKK...','...KKWWKKKKKKK..','...KKWWKKKKKKK..',
+    '..KKKKKKKKKKKKK.','..KKKKKKKKKKKKK.','..KKKKKKKKKKKKK.','...KKKKKKKKKKK..',
+    '...KKKKKKKKKDK..','....KKKKKKDKK...','.....KKKKKKK....','.......KKK......'],
+  freecell: [
+    'KKKKKKK..KKKKKKK','KWWWWWK..K.....K','KWWRWWK..K.....K','KWRRRWK..K.....K',
+    'KWWRWWK..K.....K','KWWWWWK..K.....K','KKKKKKK..KKKKKKK','................',
+    '................','KKKKKKK..KKKKKKK','K.....K..KWWWWWK','K.....K..KWWKWWK',
+    'K.....K..KWKKKWK','K.....K..KWWKWWK','K.....K..KWWWWWK','KKKKKKK..KKKKKKK'],
+  spider: [
+    '.......WW.......','.......WW.......','.K.....WW.....K.','K.K....WW....K.K',
+    'K..K..KKKK..K..K','....KKKKKKKK....','.KKKKKKKKKKKKKK.','K...KKRKKRKK...K',
+    '....KKKKKKKK....','.KKKKKKKKKKKKKK.','K...KKKKKKKK...K','...K.KKKKKK.K...',
+    '..K...KKKK...K..','.K............K.','.K............K.','................'],
+  dame: [
+    '..Y....YY....Y..','..YY..YYYY..YY..','..YYYYYYYYYYYY..','..YRYYYWWYYYRY..',
+    '..YYYYYYYYYYYY..','.......KK.......','......KKKK......','.....KKKKKK.....',
+    '....KKKKKKKK....','...KKKKKKKKKK...','..KKKKKKKKKKKK..','..KKKKKKKKKKKK..',
+    '...KKKKKKKKKK...','....KK.KK.KK....','......KKKK......','.....KKKKKK.....'],
+  reglages: ['.....CC.....','.CC.CCCC.CC.','.CCCCCCCCCC.','..CCCCCCCC..','.CCCC..CCCC.','CCCC....CCCC',
+             'CCCC....CCCC','.CCCC..CCCC.','..CCCCCCCC..','.CCCCCCCCCC.','.CC.CCCC.CC.','.....CC.....'],
+  stats: ['.........CCC','.........CCC','.........CCC','.........CCC','....CCC..CCC','....CCC..CCC',
+          '....CCC..CCC','....CCC..CCC','CCC.CCC..CCC','CCC.CCC..CCC','CCC.CCC..CCC','CCC.CCC..CCC']
+};
+
+// Lettrage maison, 5 x 7 (deux lignes en plus au-dessus pour l'accent)
+const L = {
+  A:'01110 10001 10001 11111 10001 10001 10001', C:'01111 10000 10000 10000 10000 10000 01111',
+  D:'11110 10001 10001 10001 10001 10001 11110', E:'11111 10000 10000 11110 10000 10000 11111',
+  F:'11111 10000 10000 11110 10000 10000 10000', I:'111 010 010 010 010 010 111',
+  L:'10000 10000 10000 10000 10000 10000 11111', M:'10001 11011 10101 10101 10001 10001 10001',
+  N:'10001 11001 10101 10011 10001 10001 10001', O:'01110 10001 10001 10001 10001 10001 01110',
+  P:'11110 10001 10001 11110 10000 10000 10000', Q:'01110 10001 10001 10001 10101 10010 01101',
+  R:'11110 10001 10001 11110 10100 10010 10001', S:'01111 10000 10000 01110 00001 00001 11110',
+  T:'11111 00100 00100 00100 00100 00100 00100', U:'10001 10001 10001 10001 10001 10001 01110',
+  X:'10001 10001 01010 00100 01010 10001 10001', ' ':'000 000 000 000 000 000 000'
+};
+
+const rect = (x, y, c) => `<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`;
+const svg = (w, h, p, corps, nom, cl = '') =>
+  `<svg class="${cl}" role="img" aria-label="${nom}" width="${w * p}" height="${h * p}" viewBox="0 0 ${w} ${h}">${corps}</svg>`;
+
+function dessin(nom, p) {
+  const g = LOGOS[nom]; let s = '';
+  g.forEach((l, y) => [...l].forEach((c, x) => { if (c !== '.') s += rect(x, y, COUL[c] || 'currentColor'); }));
+  return svg(g[0].length, g.length, p, s, nom);
+}
+
+function texte(mot, p, coul, ombre, cl) {
+  let x = 0, devant = '', derriere = '';
+  const pose = (a, b) => { devant += rect(a, b, coul); derriere += rect(a + .5, b + .5, ombre); };
+  for (const ch of mot) {
+    const lignes = L['ÉÈ'.includes(ch) ? 'E' : ch].split(' ');
+    lignes.forEach((l, y) => [...l].forEach((b, i) => { if (b === '1') pose(x + i, y + 2); }));
+    if (ch === 'É') { pose(x + 3, 0); pose(x + 2, 0); }
+    if (ch === 'È') { pose(x + 1, 0); pose(x + 2, 0); }
+    x += lignes[0].length + 1;
+  }
+  return svg(x, 10, p, derriere + devant, mot, cl);
+}
+
+Object.assign(L, {
+  B:'11110 10001 10001 11110 10001 10001 11110', G:'01111 10000 10000 10111 10001 10001 01111',
+  V:'10001 10001 10001 10001 10001 01010 00100', '0':'01110 10001 10011 10101 11001 10001 01110',
+  '1':'010 110 010 010 010 010 111', '2':'01110 10001 00001 00110 01000 10000 11111',
+  '3':'11110 00001 00001 01110 00001 00001 11110', '4':'00010 00110 01010 10010 11111 00010 00010',
+  '5':'11111 10000 11110 00001 00001 10001 01110', '6':'01110 10000 10000 11110 10001 10001 01110',
+  '7':'11111 00001 00010 00100 01000 01000 01000', '8':'01110 10001 10001 01110 10001 10001 01110',
+  '9':'01110 10001 10001 01111 00001 00001 01110', ':':'0 0 1 0 1 0 0', '%':'11001 11001 00010 00100 01000 10011 10011'
+});
+Object.assign(LOGOS, {
+  coeur:['.R...R.','RRR.RRR','RRRRRRR','RRRRRRR','.RRRRR.','..RRR..','...R...'],
+  carreau:['...R...','..RRR..','.RRRRR.','RRRRRRR','.RRRRR.','..RRR..','...R...'],
+  pique:['...K...','..KKK..','.KKKKK.','KKKKKKK','KKKKKKK','...K...','..KKK..'],
+  trefle:['..KKK..','..KKK..','KK.K.KK','KKKKKKK','KK.K.KK','...K...','..KKK..'],
+  R:['Y..Y..Y','YY.Y.YY','YYYYYYY','YRYYYRY','YYYYYYY'], D:['...Y...','.Y.Y.Y.','.YYYYY.','..YRY..','..YYY..'],
+  V:['....RR.','.KKKR..','KKKKKK.','KKKKKKK','YYYYYYY'],
+  drapeau:['...RK..','.RRRK..','RRRRK..','..RRK..','....K..','...KKK.','.KKKKKK'],
+  mine:['...K...','.KKKKK.','.KWKKK.','KKKKKKK','.KKKKK.','.KKKKK.','...K...'],
+  tete:['.YYYYYYYYYY.','YYYYYYYYYYYY','YYYYYYYYYYYY','YYKKYYYYKKYY','YYKKYYYYKKYY','YYYYYYYYYYYY','YYYYYYYYYYYY',
+        'YYKYYYYYYKYY','YYYKKKKKKYYY','YYYYYYYYYYYY','YYYYYYYYYYYY','.YYYYYYYYYY.'],
+  retour:['....CC','..CCC.','CCCC..','CCCC..','..CCC.','....CC'],
+  annuler:['...C......','..CC......','.CCCCCCC..','..CC....C.','...C....C.','........C.','....CCCC..']
+});
+const T = (m, p, c = 'currentColor', o = 'transparent') => texte(m, p, c, o);
+const tel = (mode, nom, corps, st = '') => `<section><div class="legende">${nom}</div><div class="tel ${mode}" style="${st}">${corps}</div></section>`;
+const tete = t => `<div class="tete">${dessin('retour', 3)}${T(t, 3, 'var(--titre)', 'var(--ombre)')}<i></i></div>`;
+const btn = (c, h) => `<div class="bloc btn" style="--c:${c}">${h}</div>`;
+
+const depart = tel('sombre', 'Départ de partie', tete('DÉMINEUR') +
+  `<div style="margin:30px auto 34px">${dessin('demineur', 8).replaceAll('#1b1726', '#4a78d6')}</div>
+  ${btn('#4a78d6', T('REPRENDRE', 3, '#fff', 'rgba(0,0,0,.45)') + '<small>Débutant, 02:41, 6 mines restantes</small>')}
+  <div class="sep">Nouvelle partie</div>
+  ${[['Débutant', '9 × 9, 10 mines'], ['Intermédiaire', '16 × 16, 40 mines'], ['Expert', '16 × 30, 99 mines']].map(([a, b]) => `<div class="ligne boite"><b>${a}</b><span>${b}</span></div>`).join('')}`);
+
+const choix = (t, o, n) => `<div class="regl"><b>${t}</b><div class="choix">${o.map((x, i) => `<span class="${i === n ? 'on' : ''}">${x}</span>`).join('')}</div></div>`;
+const reglages = tel('sombre', 'Paramètres', tete('PARAMÈTRES') +
+  choix('Apparence', ['Téléphone', 'Sombre', 'Clair'], 1) + choix('Sons', ['Activés', 'Coupés'], 0) +
+  choix('Solitaire : cartes tirées', ['1 carte', '3 cartes'], 1) +
+  `<div class="ligne boite" style="margin-top:12px"><b>Mentions légales</b><span>›</span></div><div class="ligne boite"><b>Version</b><span>1.0.0</span></div>`);
+
+const jeuStat = (id, nom, c, pct, l) => `<div class="bloc carteStat" style="--c:${c}">${dessin(id, 3)}${T(nom, 2, '#fff', 'rgba(0,0,0,.45)')}<em>${T(pct, 3, '#fff', 'rgba(0,0,0,.45)')}</em></div>
+  <div class="tab">${l.map(([a, b]) => `<div class="ligne"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
+const stats = tel('clair', 'Statistiques', tete('STATISTIQUES') +
+  jeuStat('solitaire', 'SOLITAIRE', '#2f9e5b', '35%', [['Jouées', '40'], ['Gagnées', '14'], ['Meilleur score, 1 carte', '720'], ['Meilleur score, 3 cartes', '645']]) +
+  jeuStat('demineur', 'DÉMINEUR', '#4a78d6', '48%', [['Jouées', '25'], ['Gagnées', '12'], ['Record Débutant', '01:12'], ['Record Intermédiaire', '04:38'], ['Record Expert', 'aucun']]));
+
+// Grille réelle : mines tirées, chiffres calculés, ouverture en cascade
+function grille(w, h, n, cote, graine, departs, p) {
+  let g = graine; const alea = () => (g = (g * 16807) % 2147483647) / 2147483647;
+  const mine = Array(w * h).fill(false), vu = Array(w * h).fill(false);
+  const vois = i => { const r = [], x = i % w, y = (i - x) / w;
+    for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if ((a || b) && x + a >= 0 && x + a < w && y + b >= 0 && y + b < h) r.push((y + b) * w + x + a);
+    return r; };
+  const interdit = new Set(departs.flatMap(d => [d, ...vois(d)]));
+  while (n) { const i = Math.floor(alea() * w * h); if (!mine[i] && !interdit.has(i)) { mine[i] = true; n--; } }
+  const nb = i => vois(i).filter(v => mine[v]).length;
+  const pile = [...departs]; while (pile.length) { const i = pile.pop(); if (vu[i]) continue; vu[i] = true; if (!nb(i)) pile.push(...vois(i)); }
+  const coul = ['', '#2b4fd0', '#1f7a45', '#d8343f', '#4b2a8c', '#8a2f1c', '#12747a', '#1b1726', '#6d7488'];
+  let drap = 0;
+  const cases = mine.map((m, i) => {
+    if (vu[i]) return `<div class="c ouv">${nb(i) ? T(String(nb(i)), p, coul[nb(i)]) : ''}</div>`;
+    const sur = m && vois(i).some(v => vu[v]) && vois(i).filter(v => vu[v]).length > 2; if (sur) drap++;
+    return `<div class="c">${sur ? dessin('drapeau', p) : ''}</div>`; }).join('');
+  return [`<div class="champ" style="grid-template-columns:repeat(${w},${cote}px);grid-auto-rows:${cote}px;--b:${cote > 25 ? 4 : 2}px">${cases}</div>`, drap];
+}
+const demineur = (nom, args, mines, temps) => { const [h, d] = grille(...args);
+  return tel('jeuD', nom, `<div class="barreD"><div class="led">${T(String(mines - d).padStart(3, '0'), 4, '#ff5a4d')}</div><div class="face">${dessin('tete', 3)}</div><div class="led">${T(temps, 4, '#ff5a4d')}</div></div>${h}`); };
+
+const S = { c: 'coeur', k: 'carreau', p: 'pique', t: 'trefle' };
+const carte = (v, s, st = '') => { const r = 'ck'.includes(s) ? '#d8343f' : '#1b1726';
+  return `<div class="carte" style="${st}"><div class="coin">${T(v, 2, r)}${dessin(S[s], 2)}</div><div class="mil">${dessin(LOGOS[v] && 'RDV'.includes(v) ? v : S[s], 4)}</div></div>`; };
+const dos = (st = '') => `<div class="carte dos" style="${st}"></div>`;
+const vide = s => `<div class="carte vide">${s ? dessin(S[s], 3) : ''}</div>`;
+const cols = [[0, 'Rp', 'Dc', 'Vt'], [1, '9k'], [2, '8p', '7c'], [3, '10t'], [4, '6t', '5k'], [5, 'Dp'], [6, '4c']];
+const solitaire = tel('jeuS', 'Solitaire', `<div class="barreS"><div>Points${T('85', 2, '#ffd23f')}</div><div>Temps${T('03:27', 2, '#fff')}</div><div>Coups${T('31', 2, '#fff')}</div></div>
+  <div class="rang">${dos()}<div class="defausse">${carte('3', 't')}${carte('V', 'k', 'left:16px')}${carte('8', 'c', 'left:32px')}</div>${carte('2', 'c')}${carte('A', 'p')}${vide('k')}${vide('t')}</div>
+  <div class="tapis">${cols.map(([n, ...f]) => `<div class="col">${Array.from({ length: n }, (_, i) => dos(`top:${i * 10}px`)).join('')}${f.map((x, i) => carte(x.slice(0, -1), x.slice(-1), `top:${n * 10 + i * 26}px`)).join('')}</div>`).join('')}</div>
+  <div class="bas"><span>${dessin('annuler', 3)}Annuler</span></div>`);
+
+document.getElementById('planche').innerHTML = depart + reglages + stats +
+  demineur('Démineur, Débutant', [9, 9, 10, 36, 77, [40], 3], 10, '041') + demineur('Démineur, Expert', [16, 30, 99, 20, 4242, [100, 230, 376], 2], 99, '187') + solitaire;
+</script>
+</body>
+</html>

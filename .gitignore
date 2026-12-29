@@ -1,0 +1,12 @@
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+.idea/
+*.iml
+.gradle/
+local.properties
+key.properties
+*.jks
+*.keystore
+.env
+graphify-out/

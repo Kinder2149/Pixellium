@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelium, maquette de l'accueil</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #8d8a96; font-family: "Segoe UI", Roboto, sans-serif; padding: 24px; }
+  .planche { display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; }
+  .legende { text-align: center; font-weight: 600; margin-bottom: 10px; color: #15131f; }
+  .tel { width: 360px; height: 740px; padding: 28px 18px 18px; border-radius: 28px; overflow: hidden;
+         display: flex; flex-direction: column; background: var(--fond); color: var(--texte); }
+  .sombre { --fond: #15131f; --texte: #f4f0e6; --doux: #aaa4bd; --titre: #ffd23f; --ombre: #b0412f; --bandeau: #242033; }
+  .clair  { --fond: #f3ecdc; --texte: #2a2438; --doux: #665e75; --titre: #c23b2e; --ombre: #f0b429; --bandeau: #e4dac4; }
+  svg { display: block; shape-rendering: crispEdges; }
+  .haut { display: flex; justify-content: space-between; color: var(--doux); }
+  .titre { margin: 22px auto 8px; }
+  .sous { text-align: center; font-size: 15px; color: var(--doux); margin-bottom: 24px; }
+  .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .bloc { height: 142px; background: var(--c); color: #fff; display: flex; flex-direction: column;
+          align-items: center; justify-content: center; gap: 14px;
+          box-shadow: inset 0 -8px 0 rgba(0,0,0,.28), inset 0 4px 0 rgba(255,255,255,.28);
+          clip-path: polygon(0 12px, 4px 12px, 4px 4px, 12px 4px, 12px 0,
+            calc(100% - 12px) 0, calc(100% - 12px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 12px, 100% 12px,
+            100% calc(100% - 12px), calc(100% - 4px) calc(100% - 12px), calc(100% - 4px) calc(100% - 4px), calc(100% - 12px) calc(100% - 4px), calc(100% - 12px) 100%,
+            12px 100%, 12px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 12px), 0 calc(100% - 12px)); }
+  .large { grid-column: 1 / -1; flex-direction: row; gap: 22px; height: 112px; }
+  .bandeau { margin-top: auto; background: var(--bandeau); color: var(--doux); text-align: center; font-size: 14px; padding: 11px; }
+</style>
+</head>
+<body>
+<div class="planche" id="planche"></div>
+<script>
+const COUL = { K:'#1b1726', W:'#ffffff', R:'#d8343f', G:'#1f7a45', Y:'#ffd23f', S:'#b9bfcc', D:'#6d7488' };
+
+// Dessins originaux, 16 colonnes ; un caractère = un gros pixel
+const LOGOS = {
+  solitaire: [
+    '..KKKKKKKK......','.KWWWWWWWWK.....','.KWRWWWWWWK.....','.KWWWWWWKKKKKKK.',
+    '.KWWWWWKWWWWWWWK','.KWWWWWKWKWWWWWK','.KWWWWWKWWWWWWWK','.KWWWWWKWWRWRWWK',
+    '.KWWWWWKWRRRRRWK','.KWWWWWKWRRRRRWK','.KWWWWWKWWRRRWWK','.KWWWWWKWWWRWWWK',
+    '..KKKKKKWWWWWWWK','.......KWWWWWKWK','.......KWWWWWWWK','........KKKKKKK.'],
+  demineur: [
+    '...........YY...','..........K..Y..','.........K....R.','.......KKK......',
+    '.....KKKKKKK....','....KKKKKKKKK...','...KKWWKKKKKKK..','...KKWWKKKKKKK..',
+    '..KKKKKKKKKKKKK.','..KKKKKKKKKKKKK.','..KKKKKKKKKKKKK.','...KKKKKKKKKKK..',
+    '...KKKKKKKKKDK..','....KKKKKKDKK...','.....KKKKKKK....','.......KKK......'],
+  freecell: [
+    'KKKKKKK..KKKKKKK','KWWWWWK..K.....K','KWWRWWK..K.....K','KWRRRWK..K.....K',
+    'KWWRWWK..K.....K','KWWWWWK..K.....K','KKKKKKK..KKKKKKK','................',
+    '................','KKKKKKK..KKKKKKK','K.....K..KWWWWWK','K.....K..KWWKWWK',
+    'K.....K..KWKKKWK','K.....K..KWWKWWK','K.....K..KWWWWWK','KKKKKKK..KKKKKKK'],
+  spider: [
+    '.......WW.......','.......WW.......','.K.....WW.....K.','K.K....WW....K.K',
+    'K..K..KKKK..K..K','....KKKKKKKK....','.KKKKKKKKKKKKKK.','K...KKRKKRKK...K',
+    '....KKKKKKKK....','.KKKKKKKKKKKKKK.','K...KKKKKKKK...K','...K.KKKKKK.K...',
+    '..K...KKKK...K..','.K............K.','.K............K.','................'],
+  dame: [
+    '..Y....YY....Y..','..YY..YYYY..YY..','..YYYYYYYYYYYY..','..YRYYYWWYYYRY..',
+    '..YYYYYYYYYYYY..','.......KK.......','......KKKK......','.....KKKKKK.....',
+    '....KKKKKKKK....','...KKKKKKKKKK...','..KKKKKKKKKKKK..','..KKKKKKKKKKKK..',
+    '...KKKKKKKKKK...','....KK.KK.KK....','......KKKK......','.....KKKKKK.....'],
+  reglages: ['.....CC.....','.CC.CCCC.CC.','.CCCCCCCCCC.','..CCCCCCCC..','.CCCC..CCCC.','CCCC....CCCC',
+             'CCCC....CCCC','.CCCC..CCCC.','..CCCCCCCC..','.CCCCCCCCCC.','.CC.CCCC.CC.','.....CC.....'],
+  stats: ['.........CCC','.........CCC','.........CCC','.........CCC','....CCC..CCC','....CCC..CCC',
+          '....CCC..CCC','....CCC..CCC','CCC.CCC..CCC','CCC.CCC..CCC','CCC.CCC..CCC','CCC.CCC..CCC']
+};
+
+// Lettrage maison, 5 x 7 (deux lignes en plus au-dessus pour l'accent)
+const L = {
+  A:'01110 10001 10001 11111 10001 10001 10001', C:'01111 10000 10000 10000 10000 10000 01111',
+  D:'11110 10001 10001 10001 10001 10001 11110', E:'11111 10000 10000 11110 10000 10000 11111',
+  F:'11111 10000 10000 11110 10000 10000 10000', I:'111 010 010 010 010 010 111',
+  L:'10000 10000 10000 10000 10000 10000 11111', M:'10001 11011 10101 10101 10001 10001 10001',
+  N:'10001 11001 10101 10011 10001 10001 10001', O:'01110 10001 10001 10001 10001 10001 01110',
+  P:'11110 10001 10001 11110 10000 10000 10000', Q:'01110 10001 10001 10001 10101 10010 01101',
+  R:'11110 10001 10001 11110 10100 10010 10001', S:'01111 10000 10000 01110 00001 00001 11110',
+  T:'11111 00100 00100 00100 00100 00100 00100', U:'10001 10001 10001 10001 10001 10001 01110',
+  X:'10001 10001 01010 00100 01010 10001 10001', ' ':'000 000 000 000 000 000 000'
+};
+
+const rect = (x, y, c) => `<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`;
+const svg = (w, h, p, corps, nom, cl = '') =>
+  `<svg class="${cl}" role="img" aria-label="${nom}" width="${w * p}" height="${h * p}" viewBox="0 0 ${w} ${h}">${corps}</svg>`;
+
+function dessin(nom, p) {
+  const g = LOGOS[nom]; let s = '';
+  g.forEach((l, y) => [...l].forEach((c, x) => { if (c !== '.') s += rect(x, y, COUL[c] || 'currentColor'); }));
+  return svg(g[0].length, g.length, p, s, nom);
+}
+
+function texte(mot, p, coul, ombre, cl) {
+  let x = 0, devant = '', derriere = '';
+  const pose = (a, b) => { devant += rect(a, b, coul); derriere += rect(a + .5, b + .5, ombre); };
+  for (const ch of mot) {
+    const lignes = L[ch === 'É' ? 'E' : ch].split(' ');
+    lignes.forEach((l, y) => [...l].forEach((b, i) => { if (b === '1') pose(x + i, y + 2); }));
+    if (ch === 'É') { pose(x + 3, 0); pose(x + 2, 0); }
+    x += lignes[0].length + 1;
+  }
+  return svg(x, 10, p, derriere + devant, mot, cl);
+}
+
+const JEUX = [
+  ['solitaire', ['SOLITAIRE'], '#2f9e5b'], ['demineur', ['DÉMINEUR'], '#4a78d6'],
+  ['freecell', ['FREECELL'], '#cf6a1c'], ['spider', ['SPIDER'], '#8b57d4'],
+  ['dame', ['DAME DE PIQUE'], '#cb3f63']
+];
+
+const ecran = (mode, nom) => `<section><div class="legende">${nom}</div><div class="tel ${mode}">
+  <div class="haut">${dessin('stats', 2)}${dessin('reglages', 2)}</div>
+  ${texte('PIXELIUM', 6, 'var(--titre)', 'var(--ombre)', 'titre')}
+  <div class="sous">Choisis ton jeu</div>
+  <div class="grille">${JEUX.map(([id, mots, c], i) =>
+    `<div class="bloc ${i === 4 ? 'large' : ''}" style="--c:${c}">${dessin(id, 4)}${mots.map(m => texte(m, 2, '#fff', 'rgba(0,0,0,.45)')).join('')}</div>`).join('')}</div>
+  <div class="bandeau">D'autres jeux arrivent</div>
+</div></section>`;
+
+document.getElementById('planche').innerHTML = ecran('sombre', 'Mode sombre') + ecran('clair', 'Mode clair');
+</script>
+</body>
+</html>
