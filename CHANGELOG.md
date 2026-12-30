@@ -53,3 +53,10 @@
 - Meilleur score séparé pour 1 et 3 cartes (toute partie terminée, abandon compris) ; cascade de cartes à la victoire, abrégée d'un appui ; signe « : » ajouté au lettrage.
 - Preuve : analyse sans problème, tests verts (barème, reprise simulée, scores, animation), captures `build/captures/solitaire_*`.
 - Note pour la clôture, à demander à Kinder : le meilleur score du Solitaire compte aussi les parties abandonnées ; le limiter aux parties gagnées ?
+
+## 2026-12-30 — Mission 1, étape 8 : Bruitages
+- Carte posée (pioche et annulation comprises), case ouverte, mine et victoire ont chacun leur son ; réglage « Sons » (activés au départ) gardé après fermeture ; origine écrite dans les mentions légales.
+- Sons créés pour Pixelium par `outils/creer_sons.py`. Paquet `just_audio` ajouté (autorisé), sans priorité audio demandée : la musique en cours ne doit pas être coupée (à vérifier à l'essai, avec les sons eux-mêmes).
+- Autorisation « état du réseau » apportée par le lecteur de sons retirée de la version livrée.
+- Preuve : analyse sans problème, 104 tests verts, captures dans `build/captures`, APK construit.
+- Étape 9 (easter egg) sortie de la mission 1 : contenu non tranché (plan, section 11).

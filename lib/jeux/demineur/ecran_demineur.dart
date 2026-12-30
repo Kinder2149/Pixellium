@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../donnees/depot_parties.dart';
 import '../../donnees/depot_statistiques.dart';
+import '../../donnees/sons.dart';
 import '../../ui/ecran_depart.dart';
 import '../../ui/pixels.dart';
 import '../../ui/theme.dart';
@@ -153,7 +154,16 @@ class _EtatEcran extends State<EcranDemineur> with WidgetsBindingObserver {
   bool get _appuiFranc => !_plusieursDoigts && _vue.value == _vueAuContact;
 
   void _jouer(bool Function() coup) {
-    if (!_appuiFranc || !coup()) return;
+    if (!_appuiFranc) return;
+    final ouvertes = _partie.ouvertes.length;
+    if (!coup()) return;
+    // Un drapeau n'ouvre rien : il reste muet.
+    final son = switch (_partie.etat) {
+      Etat.gagnee => Son.victoire,
+      Etat.perdue => Son.mine,
+      _ => _partie.ouvertes.length > ouvertes ? Son.caseOuverte : null,
+    };
+    if (son != null) jouerSon(context, son);
     _version++;
     _reglerChrono();
     _garder();

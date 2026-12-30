@@ -14,11 +14,11 @@
 ```
 STATUT DU PROJET : Actif
 MISSION : Mission 1, accueil, Solitaire et Démineur — En chantier
-ÉTAPE : 8/10 — Bruitages — S — En cours
+ÉTAPE : 10/10 — Clôture — S — À faire
 REPRISE
-  Fait : étapes 1 à 3 (accueil, paramètres, Démineur), 49 tests verts, APK à installer : build\app\outputs\flutter-apk\app-release.apk (40 Mo, trop gros pour l'envoi à distance ; aucun téléphone branché au PC) ; rien essayé sur téléphone.
-  Reste : essai du Démineur par Kinder, puis étapes 4 à 10 (section 11) ; easter egg (étape 9) en attente de Kinder, ne pas le relancer ; notes de clôture au CHANGELOG.
-  Prochaine action : étape 4 (METHODO\3_CHANTIER.md, critère section 11) ; Démineur validé à l'essai par Kinder le 2026-12-30.
+  Fait : étapes 1 à 8 sur mission-1, 104 tests verts, APK à jour (build\app\outputs\flutter-apk\app-release.apk) ; seul le Démineur a été essayé et validé par Kinder ; étape 9 (easter egg) sortie de la mission, non tranchée.
+  Reste : clôture (METHODO\3_CHANTIER.md §5, checklist, banc, verificateur), fusion sur accord écrit, essai de Kinder sur téléphone (dont sons réels et musique qui continue), validation écrite.
+  Prochaine action : lancer l'étape 10 avec executant-sonnet ; notes de clôture et question ouverte (meilleur score du Solitaire et parties abandonnées) au CHANGELOG.
   Branche : mission-1, dépôt privé Kinder2149/Pixelium ; fusion sur accord écrit
   Date : 2026-12-30
 SERVICES : section 2

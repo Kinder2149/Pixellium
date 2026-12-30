@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pixelium/donnees/depot_reglages.dart';
+import 'package:pixelium/donnees/sons.dart';
 import 'package:pixelium/main.dart';
 import 'package:pixelium/ui/pixels.dart';
 // Fournis par shared_preferences : le faux stockage des tests.
@@ -16,6 +17,9 @@ import 'package:shared_preferences_platform_interface/shared_preferences_async_p
 
 const _cle = Key('capture');
 
+/// Les sons demandés depuis le dernier [ouvrir].
+final sonsJoues = <Son>[];
+
 /// Lance l'app. [neuf] : stockage vide, comme au premier lancement ;
 /// sinon l'app redémarre avec ce qui a été enregistré.
 Future<void> ouvrir(
@@ -25,6 +29,8 @@ Future<void> ouvrir(
   double texte = 1,
   bool neuf = true,
 }) async {
+  sonsJoues.clear();
+  lecteurSons = sonsJoues.add;
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = taille;
   tester.platformDispatcher.platformBrightnessTestValue = mode;

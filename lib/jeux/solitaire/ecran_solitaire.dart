@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../donnees/depot_parties.dart';
 import '../../donnees/depot_statistiques.dart';
+import '../../donnees/sons.dart';
 import '../../ui/theme.dart';
 import '../../ui/pixels.dart';
 import '../cartes/dessin_cartes.dart';
@@ -135,6 +136,7 @@ class _EtatEcran extends State<EcranSolitaire> with WidgetsBindingObserver {
 
   void _jouer(bool Function() coup) {
     if (_partie.gagnee || !coup()) return;
+    jouerSon(context, _partie.gagnee ? Son.victoire : Son.carte);
     _commencee = true;
     _version++;
     _reglerChrono();

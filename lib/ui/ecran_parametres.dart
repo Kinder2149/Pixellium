@@ -35,6 +35,18 @@ class EcranParametres extends StatelessWidget {
           ),
           const SizedBox(height: 22),
           Text(
+            'Sons',
+            textAlign: TextAlign.left,
+            style: TextStyle(color: palette.texte, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          _Choix(
+            libelles: const ['Activés', 'Coupés'],
+            choisi: reglages.sons ? 0 : 1,
+            action: (i) => reglages.choisirSons(i == 0),
+          ),
+          const SizedBox(height: 22),
+          Text(
             'Solitaire : cartes tirées',
             textAlign: TextAlign.left,
             style: TextStyle(color: palette.texte, fontWeight: FontWeight.bold),
@@ -76,6 +88,12 @@ class EcranMentions extends StatelessWidget {
           'téléphone ; désinstaller l\'application peut les effacer.',
     ),
     ('Dessins', 'Les dessins et logos de Pixelium sont originaux.'),
+    (
+      'Sons',
+      'Les quatre bruitages (carte posée, case ouverte, mine, victoire) ont '
+          'été créés pour Pixelium par synthèse. Ils ne reprennent aucun son '
+          'existant et sont libres de droits de tiers.',
+    ),
   ];
 
   @override

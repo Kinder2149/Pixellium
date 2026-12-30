@@ -6,10 +6,16 @@ enum Apparence { telephone, sombre, clair }
 
 /// Réglages gardés sur le téléphone ; prévient l'écran à chaque changement.
 class DepotReglages extends ChangeNotifier {
-  DepotReglages._(this._stockage, this._apparence, this._cartesTirees);
+  DepotReglages._(
+    this._stockage,
+    this._apparence,
+    this._cartesTirees,
+    this._sons,
+  );
 
   static const _cleApparence = 'apparence';
   static const _cleCartesTirees = 'solitaire_cartes_tirees';
+  static const _cleSons = 'sons';
 
   final SharedPreferencesAsync _stockage;
   Apparence _apparence;
@@ -20,6 +26,10 @@ class DepotReglages extends ChangeNotifier {
   int _cartesTirees;
   int get cartesTirees => _cartesTirees;
 
+  /// Bruitages des jeux ; activés sans choix enregistré.
+  bool _sons;
+  bool get sons => _sons;
+
   /// Sans choix enregistré (premier lancement) : le mode du téléphone.
   static Future<DepotReglages> charger() async {
     final stockage = SharedPreferencesAsync();
@@ -28,6 +38,7 @@ class DepotReglages extends ChangeNotifier {
       stockage,
       Apparence.values.asNameMap()[nom] ?? Apparence.telephone,
       await stockage.getInt(_cleCartesTirees) == 1 ? 1 : 3,
+      await stockage.getBool(_cleSons) ?? true,
     );
   }
 
@@ -36,6 +47,13 @@ class DepotReglages extends ChangeNotifier {
     _apparence = choix;
     notifyListeners();
     await _stockage.setString(_cleApparence, choix.name);
+  }
+
+  Future<void> choisirSons(bool actifs) async {
+    if (actifs == _sons) return;
+    _sons = actifs;
+    notifyListeners();
+    await _stockage.setBool(_cleSons, actifs);
   }
 
   Future<void> choisirCartesTirees(int nombre) async {
