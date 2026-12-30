@@ -40,3 +40,9 @@
 - Écran ouvert depuis l'accueil : par jeu, parties jouées, gagnées, pourcentage de victoires ; meilleur temps par niveau au Démineur ; Solitaire à zéro (scores aux étapes 6 et 7).
 - Une partie compte dès la première case ouverte (des drapeaux seuls ne comptent pas) ; un abandon est une défaite ; reprise ou fin signalée deux fois : jamais comptée deux fois.
 - Preuve : analyse sans problème, 74 tests verts (fermeture et réouverture simulées, 320x568), captures `build/captures/statistiques_*`.
+
+## 2026-12-30 — Mission 1, étape 6 : Solitaire jouable
+- Depuis l'accueil : écran de départ puis table de jeu ; tirage de 1 ou 3 cartes selon le nouveau réglage des paramètres (3 sans choix) ; glisser une carte ou une suite, ou un appui qui l'envoie (à monter d'abord) ; coup interdit : retour à sa place ; annulation sans limite ; message de victoire.
+- Cartes, piles et gestes dans `lib/jeux/cartes/`, réutilisables en mission 2 ; dessins originaux.
+- La partie n'est pas encore gardée quand on quitte l'écran ; points, temps, coups, reprise, statistiques et animation : étape 7.
+- Preuve : analyse sans problème, 93 tests verts (règles, gestes, 320x568), captures `build/captures/solitaire_*`.

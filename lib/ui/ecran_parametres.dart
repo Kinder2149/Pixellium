@@ -33,6 +33,18 @@ class EcranParametres extends StatelessWidget {
             choisi: reglages.apparence.index,
             action: (i) => reglages.choisirApparence(Apparence.values[i]),
           ),
+          const SizedBox(height: 22),
+          Text(
+            'Solitaire : cartes tirées',
+            textAlign: TextAlign.left,
+            style: TextStyle(color: palette.texte, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          _Choix(
+            libelles: const ['1 carte', '3 cartes'],
+            choisi: reglages.cartesTirees == 1 ? 0 : 1,
+            action: (i) => reglages.choisirCartesTirees(i == 0 ? 1 : 3),
+          ),
           const SizedBox(height: 34),
           GestureDetector(
             behavior: HitTestBehavior.opaque,

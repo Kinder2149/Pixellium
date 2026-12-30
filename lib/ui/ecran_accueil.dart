@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../jeux/demineur/ecran_niveaux.dart';
+import '../jeux/solitaire/depart_solitaire.dart';
 import 'ecran_parametres.dart';
 import 'ecran_statistiques.dart';
 import 'pixels.dart';
@@ -69,11 +70,18 @@ class _Contenu extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Expanded(
-                child: _BlocJeu(
-                  nom: 'SOLITAIRE',
-                  logo: Dessins.solitaire,
-                  couleur: CouleursJeux.solitaire,
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  child: GestureDetector(
+                    onTap: () => Navigator.of(context)
+                        .pushNamed(DepartSolitaire.route),
+                    child: const _BlocJeu(
+                      nom: 'SOLITAIRE',
+                      logo: Dessins.solitaire,
+                      couleur: CouleursJeux.solitaire,
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(width: 14),

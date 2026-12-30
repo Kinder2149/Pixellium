@@ -4,8 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:pixelium/donnees/depot_statistiques.dart';
 import 'package:pixelium/jeux/demineur/regles.dart';
+import 'package:pixelium/jeux/solitaire/ecran_solitaire.dart';
 
 import 'demineur_outils.dart';
+import 'solitaire_outils.dart';
 import 'outils.dart';
 
 void main() {
@@ -47,6 +49,50 @@ void main() {
       await t.tap(find.bySemanticsLabel('Statistiques'));
       await t.pumpAndSettle();
       await capturer(t, 'statistiques_$nom');
+    });
+  }
+
+  for (final (nom, taille) in [
+    ('', const Size(360, 740)),
+    ('_petit', const Size(320, 568)),
+  ]) {
+    testWidgets('captures du Solitaire$nom', (t) async {
+      await chargerPolices(t);
+      await ouvrir(t, taille: taille);
+      Future<void> montrer(String image, Widget ecran) async {
+        t
+            .state<NavigatorState>(find.byType(Navigator))
+            .push(PageRouteBuilder<void>(pageBuilder: (_, _, _) => ecran));
+        await t.pumpAndSettle();
+        await capturer(t, image);
+      }
+
+      await montrer('solitaire_debut$nom', const EcranSolitaire(3));
+      // La disposition de la maquette.
+      final partie = monter(
+        {
+          1: ['3♣', 'V♦', '8♥'],
+          2: ['A♥', '2♥'],
+          3: ['A♠'],
+          6: ['R♠', 'D♦', 'V♣'],
+          7: ['10♠', '9♣'],
+          8: ['A♦', '2♦', '8♠', '7♦'],
+          9: ['3♦', '4♦', '5♦', '10♣'],
+          10: ['6♦', '7♠', '9♦', '10♦', '6♣', '5♥'],
+          11: ['2♣', '4♣', '5♣', '7♣', '8♣', 'D♠'],
+          12: ['9♠', 'V♠', 'R♥', 'D♥', '4♥'],
+        },
+        cachees: {8: 2, 9: 3, 10: 4, 11: 5, 12: 4},
+        tirage: 3,
+      );
+      await montrer('solitaire_en_cours$nom', EcranSolitaire(3, reprise: partie));
+      final gagnee = monter({
+        2: suite('♥'),
+        3: suite('♠'),
+        4: suite('♦'),
+        5: suite('♣'),
+      });
+      await montrer('solitaire_gagnee$nom', EcranSolitaire(1, reprise: gagnee));
     });
   }
 

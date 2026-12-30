@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import 'donnees/depot_reglages.dart';
 import 'jeux/demineur/ecran_niveaux.dart';
+import 'jeux/solitaire/depart_solitaire.dart';
 import 'ui/ecran_accueil.dart';
 import 'ui/ecran_parametres.dart';
 import 'ui/ecran_statistiques.dart';
@@ -37,6 +38,7 @@ class Pixelium extends StatelessWidget {
           EcranMentions.route: (_) => const EcranMentions(),
           EcranStatistiques.route: (_) => const EcranStatistiques(),
           EcranNiveaux.route: (_) => const EcranNiveaux(),
+          DepartSolitaire.route: (_) => const DepartSolitaire(),
         },
       ),
     );

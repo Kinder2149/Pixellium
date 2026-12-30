@@ -163,6 +163,83 @@ abstract final class Dessins {
     '.R...R.',
     'R.....R',
   ];
+
+  static const annuler = [
+    '...C......',
+    '..CC......',
+    '.CCCCCCC..',
+    '..CC....C.',
+    '...C....C.',
+    '........C.',
+    '....CCCC..',
+  ];
+
+  static const coeur = [
+    '.R...R.',
+    'RRR.RRR',
+    'RRRRRRR',
+    'RRRRRRR',
+    '.RRRRR.',
+    '..RRR..',
+    '...R...',
+  ];
+
+  static const pique = [
+    '...K...',
+    '..KKK..',
+    '.KKKKK.',
+    'KKKKKKK',
+    'KKKKKKK',
+    '...K...',
+    '..KKK..',
+  ];
+
+  static const carreau = [
+    '...R...',
+    '..RRR..',
+    '.RRRRR.',
+    'RRRRRRR',
+    '.RRRRR.',
+    '..RRR..',
+    '...R...',
+  ];
+
+  static const trefle = [
+    '..KKK..',
+    '..KKK..',
+    'KK.K.KK',
+    'KKKKKKK',
+    'KK.K.KK',
+    '...K...',
+    '..KKK..',
+  ];
+
+  static const roi = [
+    'Y..Y..Y',
+    'YY.Y.YY',
+    'YYYYYYY',
+    'YRYYYRY',
+    'YYYYYYY',
+  ];
+
+  static const dame = [
+    '...Y...',
+    '.Y.Y.Y.',
+    '.YYYYY.',
+    '..YRY..',
+    '..YYY..',
+  ];
+
+  static const valet = [
+    '....RR.',
+    '.KKKR..',
+    'KKKKKK.',
+    'KKKKKKK',
+    'YYYYYYY',
+  ];
+
+  /// Dans l'ordre des enseignes des cartes.
+  static const enseignes = [coeur, pique, carreau, trefle];
 }
 
 /// Peint un dessin, son coin haut gauche en [origine].
@@ -223,6 +300,7 @@ const _lettres = <String, String>{
   'S': '01111 10000 10000 01110 00001 00001 11110',
   'T': '11111 00100 00100 00100 00100 00100 00100',
   'U': '10001 10001 10001 10001 10001 10001 01110',
+  'V': '10001 10001 10001 10001 10001 01010 00100',
   'X': '10001 10001 01010 00100 01010 10001 10001',
   ' ': '000 000 000 000 000 000 000',
   '%': '11001 11001 00010 00100 01000 10011 10011',
