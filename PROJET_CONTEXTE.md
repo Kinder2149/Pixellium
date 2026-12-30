@@ -16,9 +16,9 @@ STATUT DU PROJET : Actif
 MISSION : Mission 1, accueil, Solitaire et Démineur — En chantier
 ÉTAPE : 4/10 — Départ de partie et reprise — S — À faire
 REPRISE
-  Fait : étapes 1 à 3 (accueil, paramètres, Démineur), 49 tests verts, APK construit (build\app\outputs\flutter-apk\app-release.apk) ; rien essayé sur téléphone.
-  Reste : essai du Démineur par Kinder, puis étapes 4 à 10 (section 11) ; easter egg (étape 9) en attente de Kinder, ne pas le relancer.
-  Prochaine action : Kinder essaie le Démineur sur son téléphone et donne son retour (et : un appui sur un chiffre entouré de ses drapeaux doit-il ouvrir les voisines ?) ; ensuite étape 4.
+  Fait : étapes 1 à 3 (accueil, paramètres, Démineur), 49 tests verts, APK à installer : build\app\outputs\flutter-apk\app-release.apk (40 Mo, trop gros pour l'envoi à distance ; aucun téléphone branché au PC) ; rien essayé sur téléphone.
+  Reste : essai du Démineur par Kinder, puis étapes 4 à 10 (section 11) ; easter egg (étape 9) en attente de Kinder, ne pas le relancer ; notes de clôture au CHANGELOG.
+  Prochaine action : recueillir le retour de Kinder sur le Démineur (question ouverte : un appui sur un chiffre entouré d'assez de drapeaux doit-il ouvrir les voisines ?), corriger s'il y a lieu, puis étape 4 (METHODO\3_CHANTIER.md, critère section 11).
   Branche : mission-1, dépôt privé Kinder2149/Pixelium ; fusion sur accord écrit
   Date : 2026-12-30
 SERVICES : section 2
