@@ -76,3 +76,9 @@
 - Démineur Débutant : barre des compteurs 8 px plus large que la grille (note de l'étape 3).
 - Graphify absent du projet (carte du code non mise à jour, C6) : le créer avec `/graphify` ?
 - Le banc n'a ni parcours sur émulateur (paquet `integration_test` à autoriser) ni mode démonstration avec données de test.
+
+## 2026-12-30 — Mission 1 : vérification finale et résumé
+- Vérification finale (session neuve) : aucun critère échoué. Sons réellement entendus, musique en cours et critère de fin sur téléphone réel : non vérifiés (essai de Kinder).
+- Aucune partie jouée en entier de la donne à la victoire au Solitaire : les tests partent d'une partie presque gagnée.
+- Remarques non bloquantes : mentions légales ne citant ni statistiques ni parties gardées ; contraste du texte sous « Reprendre » un peu faible (couleurs de la maquette) ; flèche de retour prise pour un haut-parleur sur les captures ; petites cases en Intermédiaire et Expert ; trèfle proche d'une croix.
+- Résumé de la mission : accueil, paramètres, statistiques, Démineur et Solitaire jouables, parties reprises après fermeture, bruitages ; easter egg sorti. En attente de l'accord de fusion, puis de l'essai et de la validation écrite de Kinder.
