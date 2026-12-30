@@ -14,11 +14,11 @@
 ```
 STATUT DU PROJET : Actif
 MISSION : Mission 1, accueil, Solitaire et Démineur — En chantier
-ÉTAPE : 10/10 — Clôture — S — À faire
+ÉTAPE : 10/10 — Clôture — S — En cours
 REPRISE
-  Fait : étapes 1 à 8 sur mission-1, 104 tests verts, APK à jour (build\app\outputs\flutter-apk\app-release.apk) ; seul le Démineur a été essayé et validé par Kinder ; étape 9 (easter egg) sortie de la mission, non tranchée.
-  Reste : clôture (METHODO\3_CHANTIER.md §5, checklist, banc, verificateur), fusion sur accord écrit, essai de Kinder sur téléphone (dont sons réels et musique qui continue), validation écrite.
-  Prochaine action : lancer l'étape 10 avec executant-sonnet ; notes de clôture et question ouverte (meilleur score du Solitaire et parties abandonnées) au CHANGELOG.
+  Fait : étapes 1 à 8 et clôture technique sur mission-1 ; banc vert (104 tests, outils\banc.py) ; vérification finale sans critère échoué ; APK à jour (build\app\outputs\flutter-apk\app-release.apk) ; étape 9 (easter egg) sortie, non tranchée.
+  Reste : fusion sur accord écrit, essai de Kinder sur téléphone (dont sons réels et musique qui continue), validation écrite.
+  Prochaine action : sur accord écrit de Kinder, fusionner mission-1 dans main et passer en « En attente de ton test » ; lui poser les points ouverts du CHANGELOG.
   Branche : mission-1, dépôt privé Kinder2149/Pixelium ; fusion sur accord écrit
   Date : 2026-12-30
 SERVICES : section 2
@@ -56,10 +56,10 @@ IDÉES PARQUÉES :
 ## 4. FONCTIONNALITÉS
 
 **✅ Stables**
-- aucune (pas de code)
+- aucune (mission 1 pas encore essayée en entier par Kinder)
 
-**🚧 En cours** (mission 1, plan prêt)
-- Accueil, paramètres, statistiques, Solitaire, Démineur
+**🚧 En cours** (mission 1, codée et vérifiée, en attente de fusion et d'essai)
+- Accueil, paramètres, statistiques, Solitaire, Démineur, bruitages
 
 **❌ Bugs connus**
 - aucun
@@ -137,15 +137,16 @@ Pour tous les jeux : parties jouées, parties gagnées, pourcentage de victoires
 | PROJET_CONTEXTE.md | Ce fichier |
 | CHANGELOG.md | Journal du projet |
 | maquettes/ecrans.html | Maquette des autres écrans de la mission 1 (départ de partie, paramètres, statistiques, Démineur, Solitaire), validée le 2026-12-30 |
+| outils/banc.py | Banc d'essai : analyse et tous les tests, résumé dans build/banc/resume.md |
 | maquettes/accueil.html | Maquette de l'accueil, support de la charte, validée le 2026-12-30 |
 
 ---
 
 ## 8. SESSION EN COURS
 
-**Graphify :** absent, aucun code à cartographier
-**Objectif de la session :** réflexion, figeage et plan de la mission 1 (2026-12-30)
-**Résultat fin de session :** plan validé, chantier prêt à partir dans une conversation neuve
+**Graphify :** absent (à créer si Kinder le décide)
+**Objectif de la session :** clôture de la mission 1 (2026-12-30)
+**Résultat fin de session :** banc vert, vérification finale sans échec, branche envoyée ; fusion en attente
 
 ---
 
@@ -159,7 +160,7 @@ Pour tous les jeux : parties jouées, parties gagnées, pourcentage de victoires
 
 ## 10. TESTS ET BANC D'ESSAI
 
-Tests N1 à chaque étape (section 11) ; banc construit pendant la mission 1, au premier besoin.
+Tests N1 à chaque étape (section 11). Banc : `outils/banc.py`, sans parcours sur émulateur. Rouges connus : aucun.
 
 ---
 
