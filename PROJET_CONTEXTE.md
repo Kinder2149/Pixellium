@@ -14,12 +14,12 @@
 ```
 STATUT DU PROJET : Actif
 MISSION : Mission 1, accueil, Solitaire et Démineur — En chantier
-ÉTAPE : 3/10 — Démineur jouable — S — En cours
+ÉTAPE : 4/10 — Départ de partie et reprise — S — À faire
 REPRISE
-  Fait : phases 1 à 4 ; plan de la mission 1, critères et maquettes validés par Kinder le 2026-12-30 (« Je valide »), avec les paquets `shared_preferences` et `just_audio` et un dépôt GitHub privé ; aucun code.
-  Reste : le chantier, étapes 1 à 10 (section 11) ; easter egg (étape 9) en attente du retour de Kinder, ne pas le relancer ; proposition faite : sept appuis sur le numéro de version font rebondir les logos en cascade.
-  Prochaine action : chantier (Sonnet, METHODO\3_CHANTIER.md), étape 1, Accueil, sur une branche de travail. Critère : celui de l'étape 1, section 11.
-  Branche : main, dépôt privé Kinder2149/Pixelium ; branche de travail à créer au début du chantier
+  Fait : étapes 1 à 3 (accueil, paramètres, Démineur), 49 tests verts, APK construit (build\app\outputs\flutter-apk\app-release.apk) ; rien essayé sur téléphone.
+  Reste : essai du Démineur par Kinder, puis étapes 4 à 10 (section 11) ; easter egg (étape 9) en attente de Kinder, ne pas le relancer.
+  Prochaine action : Kinder essaie le Démineur sur son téléphone et donne son retour (et : un appui sur un chiffre entouré de ses drapeaux doit-il ouvrir les voisines ?) ; ensuite étape 4.
+  Branche : mission-1, dépôt privé Kinder2149/Pixelium ; fusion sur accord écrit
   Date : 2026-12-30
 SERVICES : section 2
 IDÉES PARQUÉES :

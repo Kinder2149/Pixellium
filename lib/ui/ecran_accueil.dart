@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../jeux/demineur/ecran_niveaux.dart';
 import 'ecran_parametres.dart';
 import 'pixels.dart';
 import 'theme.dart';
@@ -58,23 +59,30 @@ class _Contenu extends StatelessWidget {
         const SizedBox(height: 8),
         const Text('Choisis ton jeu'),
         const SizedBox(height: 24),
-        const IntrinsicHeight(
+        IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
+              const Expanded(
                 child: _BlocJeu(
                   nom: 'SOLITAIRE',
                   logo: Dessins.solitaire,
                   couleur: CouleursJeux.solitaire,
                 ),
               ),
-              SizedBox(width: 14),
+              const SizedBox(width: 14),
               Expanded(
-                child: _BlocJeu(
-                  nom: 'DÉMINEUR',
-                  logo: Dessins.demineur,
-                  couleur: CouleursJeux.demineur,
+                child: Semantics(
+                  button: true,
+                  child: GestureDetector(
+                    onTap: () =>
+                        Navigator.of(context).pushNamed(EcranNiveaux.route),
+                    child: const _BlocJeu(
+                      nom: 'DÉMINEUR',
+                      logo: Dessins.demineur,
+                      couleur: CouleursJeux.demineur,
+                    ),
+                  ),
                 ),
               ),
             ],

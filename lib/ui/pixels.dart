@@ -88,7 +88,122 @@ abstract final class Dessins {
     'CCC.CCC..CCC',
     'CCC.CCC..CCC',
   ];
+
+  static const tete = [
+    '.YYYYYYYYYY.',
+    'YYYYYYYYYYYY',
+    'YYYYYYYYYYYY',
+    'YYKKYYYYKKYY',
+    'YYKKYYYYKKYY',
+    'YYYYYYYYYYYY',
+    'YYYYYYYYYYYY',
+    'YYKYYYYYYKYY',
+    'YYYKKKKKKYYY',
+    'YYYYYYYYYYYY',
+    'YYYYYYYYYYYY',
+    '.YYYYYYYYYY.',
+  ];
+
+  static const teteGagne = [
+    '.YYYYYYYYYY.',
+    'YYYYYYYYYYYY',
+    'YYYYYYYYYYYY',
+    'KKKKKKKKKKKK',
+    'YKKKKYYKKKKY',
+    'YYKKYYYYKKYY',
+    'YYYYYYYYYYYY',
+    'YYKYYYYYYKYY',
+    'YYYKKKKKKYYY',
+    'YYYYYYYYYYYY',
+    'YYYYYYYYYYYY',
+    '.YYYYYYYYYY.',
+  ];
+
+  static const tetePerdu = [
+    '.YYYYYYYYYY.',
+    'YYYYYYYYYYYY',
+    'YKYKYYYYKYKY',
+    'YYKYYYYYYKYY',
+    'YKYKYYYYKYKY',
+    'YYYYYYYYYYYY',
+    'YYYYYYYYYYYY',
+    'YYYYYYYYYYYY',
+    'YYYKKKKKKYYY',
+    'YYKYYYYYYKYY',
+    'YYYYYYYYYYYY',
+    '.YYYYYYYYYY.',
+  ];
+
+  static const drapeau = [
+    '...RK..',
+    '.RRRK..',
+    'RRRRK..',
+    '..RRK..',
+    '....K..',
+    '...KKK.',
+    '.KKKKKK',
+  ];
+
+  static const mine = [
+    '...K...',
+    '.KKKKK.',
+    '.KWKKK.',
+    'KKKKKKK',
+    '.KKKKK.',
+    '.KKKKK.',
+    '...K...',
+  ];
+
+  static const croix = [
+    'R.....R',
+    '.R...R.',
+    '..R.R..',
+    '...R...',
+    '..R.R..',
+    '.R...R.',
+    'R.....R',
+  ];
 }
+
+/// Peint un dessin, son coin haut gauche en [origine].
+void peindreDessin(
+  Canvas canvas,
+  List<String> grille,
+  Offset origine,
+  double p, [
+  Color? couleur,
+]) {
+  final pinceau = Paint()..isAntiAlias = false;
+  for (var y = 0; y < grille.length; y++) {
+    for (var x = 0; x < grille[y].length; x++) {
+      final c = grille[y][x];
+      if (c == '.') continue;
+      pinceau.color = _couleurs[c] ?? couleur!;
+      canvas.drawRect(
+        Rect.fromLTWH(origine.dx + x * p, origine.dy + y * p, p, p),
+        pinceau,
+      );
+    }
+  }
+}
+
+/// Peint une lettre sans ombre ni accent, son coin haut gauche en [origine].
+void peindreLettre(
+  Canvas canvas,
+  String lettre,
+  Offset origine,
+  double p,
+  Color couleur,
+) => peindreDessin(
+  canvas,
+  [
+    for (final l in _lettres[lettre]!.split(' '))
+      l.replaceAll('0', '.').replaceAll('1', 'C'),
+  ],
+  origine,
+  p,
+  couleur,
+);
 
 /// Lettrage 5 x 7. N'ajouter que les lettres réellement affichées.
 const _lettres = <String, String>{
@@ -108,6 +223,17 @@ const _lettres = <String, String>{
   'U': '10001 10001 10001 10001 10001 10001 01110',
   'X': '10001 10001 01010 00100 01010 10001 10001',
   ' ': '000 000 000 000 000 000 000',
+  '-': '00000 00000 00000 11111 00000 00000 00000',
+  '0': '01110 10001 10011 10101 11001 10001 01110',
+  '1': '00100 01100 00100 00100 00100 00100 01110',
+  '2': '01110 10001 00001 00110 01000 10000 11111',
+  '3': '11110 00001 00001 01110 00001 00001 11110',
+  '4': '00010 00110 01010 10010 11111 00010 00010',
+  '5': '11111 10000 11110 00001 00001 10001 01110',
+  '6': '01110 10000 10000 11110 10001 10001 01110',
+  '7': '11111 00001 00010 00100 01000 01000 01000',
+  '8': '01110 10001 10001 01110 10001 10001 01110',
+  '9': '01110 10001 10001 01111 00001 00001 01110',
 };
 
 class DessinPixel extends StatelessWidget {
@@ -144,18 +270,13 @@ class _PeintreDessin extends CustomPainter {
   final Color? couleur;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final p = size.width / grille.first.length;
-    final pinceau = Paint()..isAntiAlias = false;
-    for (var y = 0; y < grille.length; y++) {
-      for (var x = 0; x < grille[y].length; x++) {
-        final c = grille[y][x];
-        if (c == '.') continue;
-        pinceau.color = _couleurs[c] ?? couleur!;
-        canvas.drawRect(Rect.fromLTWH(x * p, y * p, p, p), pinceau);
-      }
-    }
-  }
+  void paint(Canvas canvas, Size size) => peindreDessin(
+    canvas,
+    grille,
+    Offset.zero,
+    size.width / grille.first.length,
+    couleur,
+  );
 
   @override
   bool shouldRepaint(_PeintreDessin ancien) =>

@@ -20,7 +20,7 @@ class EcranParametres extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _Entete('PARAMÈTRES'),
+          const Entete('PARAMÈTRES'),
           const SizedBox(height: 14),
           Text(
             'Apparence',
@@ -39,11 +39,11 @@ class EcranParametres extends StatelessWidget {
             onTap: () => Navigator.of(context).pushNamed(EcranMentions.route),
             child: Semantics(
               button: true,
-              child: const _Ligne('Mentions légales', '›'),
+              child: const LigneBoite('Mentions légales', '›'),
             ),
           ),
           const SizedBox(height: 8),
-          const _Ligne('Version', versionPixelium),
+          const LigneBoite('Version', versionPixelium),
         ],
       ),
     );
@@ -73,7 +73,7 @@ class EcranMentions extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _Entete('MENTIONS LÉGALES'),
+          const Entete('MENTIONS LÉGALES'),
           const SizedBox(height: 14),
           for (final (titre, texte) in paragraphes) ...[
             Text(
@@ -95,8 +95,8 @@ class EcranMentions extends StatelessWidget {
 }
 
 /// Flèche de retour et titre en gros pixels, centré.
-class _Entete extends StatelessWidget {
-  const _Entete(this.titre);
+class Entete extends StatelessWidget {
+  const Entete(this.titre, {super.key});
 
   final String titre;
 
@@ -208,8 +208,8 @@ class _Choix extends StatelessWidget {
   }
 }
 
-class _Ligne extends StatelessWidget {
-  const _Ligne(this.nom, this.valeur);
+class LigneBoite extends StatelessWidget {
+  const LigneBoite(this.nom, this.valeur, {super.key});
 
   final String nom, valeur;
 

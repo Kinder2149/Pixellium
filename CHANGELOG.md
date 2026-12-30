@@ -21,3 +21,10 @@
 - Écran ouvert depuis l'accueil : apparence « Téléphone », sombre ou clair (appliquée tout de suite et gardée après fermeture ; mode du téléphone au premier lancement), mentions légales et version 0.1.0.
 - Paquet `shared_preferences` ajouté (autorisé). « Sons » et « cartes tirées » de la maquette viendront avec les étapes 8 et 6 ; pas d'easter egg.
 - Preuve : analyse sans problème, 25 tests verts (redémarrage simulé, petits écrans, texte agrandi), captures dans `build/captures`.
+
+## 2026-12-30 — Mission 1, étape 3 : Démineur jouable
+- Choix du niveau (Débutant, Intermédiaire, Expert) depuis l'accueil ; appui pour ouvrir, appui long pour le drapeau, première case toujours sûre, zoom à deux doigts, temps et mines restantes, victoire et défaite.
+- Un zoom, un glissement ou un toucher sur une grille en mouvement n'ouvre jamais une case ; le chronomètre s'arrête quand l'app passe en arrière-plan.
+- Le visage relance le même niveau. La partie n'est pas encore gardée quand on quitte l'écran (étape 4).
+- Preuve : analyse sans problème, 49 tests verts (règles, gestes, petits écrans), captures dans `build/captures` conformes à la maquette.
+- Notes pour la clôture : version affichée 0.1.0 (maquette : 1.0.0) ; mentions légales sans éditeur ni contact (à décider avant publication) ; Démineur : l'avertissement de « Nouvelle partie » par le visage est à faire à l'étape 4 ; barre des compteurs 8 px plus large que la grille en Débutant.
