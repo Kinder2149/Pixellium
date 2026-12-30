@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../donnees/depot_parties.dart';
 import '../../ui/ecran_depart.dart';
 import '../../ui/pixels.dart';
 import '../../ui/theme.dart';
@@ -28,6 +29,7 @@ class EcranNiveaux extends StatelessWidget {
         partie.niveau,
         reprise: PartieDemineur.depuis(donnees),
         duree: duree,
+        numero: DepotParties.numero(donnees),
       ),
     );
   }

@@ -4,6 +4,7 @@ import 'donnees/depot_reglages.dart';
 import 'jeux/demineur/ecran_niveaux.dart';
 import 'ui/ecran_accueil.dart';
 import 'ui/ecran_parametres.dart';
+import 'ui/ecran_statistiques.dart';
 import 'ui/theme.dart';
 
 Future<void> main() async {
@@ -34,6 +35,7 @@ class Pixelium extends StatelessWidget {
         routes: {
           EcranParametres.route: (_) => const EcranParametres(),
           EcranMentions.route: (_) => const EcranMentions(),
+          EcranStatistiques.route: (_) => const EcranStatistiques(),
           EcranNiveaux.route: (_) => const EcranNiveaux(),
         },
       ),

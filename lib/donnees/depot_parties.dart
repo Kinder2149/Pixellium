@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'depot_statistiques.dart';
+
 /// Parties en attente gardées sur le téléphone, une au plus par jeu.
 class DepotParties {
   const DepotParties();
@@ -27,6 +29,19 @@ class DepotParties {
       SharedPreferencesAsync().remove(_cle(jeu));
 
   /// Partie en cours abandonnée pour une nouvelle : c'est une défaite.
-  /// Seul passage de tous les abandons ; l'étape 5 la comptera ici.
-  Future<void> abandonner(String jeu) => effacer(jeu);
+  /// Seul passage de tous les abandons : la défaite est comptée ici.
+  Future<void> abandonner(String jeu) async {
+    final partie = await lire(jeu);
+    if (partie != null) {
+      await const DepotStatistiques().terminer(
+        jeu,
+        numero(partie),
+        gagnee: false,
+      );
+    }
+    await effacer(jeu);
+  }
+
+  /// Numéro de la partie gardée, qui évite de la compter deux fois.
+  static int numero(Map<String, dynamic> partie) => partie['id'] as int? ?? 0;
 }

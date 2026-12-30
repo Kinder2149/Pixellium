@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../jeux/demineur/ecran_niveaux.dart';
 import 'ecran_parametres.dart';
+import 'ecran_statistiques.dart';
 import 'pixels.dart';
 import 'theme.dart';
 
@@ -23,16 +24,21 @@ class _Contenu extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Les statistiques s'ouvriront à l'étape 5.
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            DessinPixel(
-              Dessins.statistiques,
-              pixel: 2,
-              couleur: palette.doux,
+            BoutonPixel(
               nom: 'Statistiques',
+              alignement: Alignment.topLeft,
+              action: () =>
+                  Navigator.of(context).pushNamed(EcranStatistiques.route),
+              child: DessinPixel(
+                Dessins.statistiques,
+                pixel: 2,
+                couleur: palette.doux,
+                nom: 'Statistiques',
+              ),
             ),
             BoutonPixel(
               nom: 'Paramètres',

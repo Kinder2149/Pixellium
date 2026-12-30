@@ -35,3 +35,8 @@
 - « Nouvelle partie » ou le visage en pleine partie avertit avant d'abandonner ; l'abandon passe par un seul endroit, où l'étape 5 comptera la défaite.
 - Écran de départ commun, réutilisable par le Solitaire. Une grille seulement marquée de drapeaux, sans case ouverte, n'est pas gardée.
 - Preuve : analyse sans problème, 63 tests verts (fermeture et réouverture simulées, 320x568), captures `build/captures/depart_*`.
+
+## 2026-12-30 — Mission 1, étape 5 : Statistiques
+- Écran ouvert depuis l'accueil : par jeu, parties jouées, gagnées, pourcentage de victoires ; meilleur temps par niveau au Démineur ; Solitaire à zéro (scores aux étapes 6 et 7).
+- Une partie compte dès la première case ouverte (des drapeaux seuls ne comptent pas) ; un abandon est une défaite ; reprise ou fin signalée deux fois : jamais comptée deux fois.
+- Preuve : analyse sans problème, 74 tests verts (fermeture et réouverture simulées, 320x568), captures `build/captures/statistiques_*`.

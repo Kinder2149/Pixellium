@@ -2,6 +2,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:pixelium/donnees/depot_statistiques.dart';
 import 'package:pixelium/jeux/demineur/regles.dart';
 
 import 'demineur_outils.dart';
@@ -22,6 +23,30 @@ void main() {
       await t.tap(find.text('Mentions légales'));
       await t.pumpAndSettle();
       await capturer(t, 'mentions_$nom');
+    });
+  }
+
+  for (final (nom, mode, taille) in [
+    ('sombre', Brightness.dark, const Size(360, 740)),
+    ('clair', Brightness.light, const Size(360, 740)),
+    ('petit', Brightness.light, const Size(320, 568)),
+  ]) {
+    testWidgets('captures des statistiques $nom', (t) async {
+      await chargerPolices(t);
+      await ouvrir(t, mode: mode, taille: taille);
+      const depot = DepotStatistiques();
+      for (var i = 0; i < 25; i++) {
+        await depot.terminer(
+          'demineur',
+          i + 1,
+          gagnee: i < 12,
+          niveau: i.isEven ? 'debutant' : 'intermediaire',
+          duree: Duration(seconds: i.isEven ? 72 : 278),
+        );
+      }
+      await t.tap(find.bySemanticsLabel('Statistiques'));
+      await t.pumpAndSettle();
+      await capturer(t, 'statistiques_$nom');
     });
   }
 

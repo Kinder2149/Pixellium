@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../donnees/depot_parties.dart';
+import '../../donnees/depot_statistiques.dart';
 import '../../ui/ecran_depart.dart';
 import '../../ui/pixels.dart';
 import '../../ui/theme.dart';
@@ -40,6 +41,7 @@ class EcranDemineur extends StatefulWidget {
     super.key,
     this.reprise,
     this.duree = Duration.zero,
+    this.numero,
   });
 
   /// Nom sous lequel la partie est gardée.
@@ -50,6 +52,9 @@ class EcranDemineur extends StatefulWidget {
   /// Partie en attente à reprendre, et son temps de jeu.
   final PartieDemineur? reprise;
   final Duration duree;
+
+  /// Numéro de la partie reprise ; null pour une partie neuve.
+  final int? numero;
 
   @override
   State<EcranDemineur> createState() => _EtatEcran();
@@ -62,6 +67,7 @@ class _EtatEcran extends State<EcranDemineur> with WidgetsBindingObserver {
 
   late PartieDemineur _partie = widget.reprise ?? PartieDemineur(widget.niveau);
   late var _duree = widget.duree;
+  late var _numero = widget.numero ?? _nouveauNumero();
   // Arrêt du chronomètre pendant l'avertissement et quand on quitte l'écran.
   var _enPause = false;
   Timer? _chrono;
@@ -92,16 +98,33 @@ class _EtatEcran extends State<EcranDemineur> with WidgetsBindingObserver {
     if (!_auPremierPlan) _garder();
   }
 
+  static int _nouveauNumero() => DateTime.now().microsecondsSinceEpoch;
+
   /// Enregistre la partie commencée ; terminée, il n'y a plus rien à reprendre.
+  /// Les statistiques sont comptées au passage : dès la première case ouverte
+  /// (des drapeaux seuls ne sont ni gardés ni comptés), puis à la fin.
   /// L'app peut être tuée à tout moment : appelé à chaque coup.
   void _garder() {
+    const statistiques = DepotStatistiques();
     if (_partie.etat == Etat.enCours) {
+      statistiques.commencer(EcranDemineur.jeu, _numero);
       _depot.enregistrer(EcranDemineur.jeu, {
         ..._partie.enDonnees(),
         'duree': _duree.inMilliseconds,
+        'id': _numero,
       });
     } else if (_partie.finie) {
-      _depot.effacer(EcranDemineur.jeu);
+      // Comptée avant d'être effacée : app tuée entre les deux, le numéro
+      // empêche de la compter une seconde fois.
+      statistiques
+          .terminer(
+            EcranDemineur.jeu,
+            _numero,
+            gagnee: _partie.etat == Etat.gagnee,
+            niveau: widget.niveau.name,
+            duree: _duree,
+          )
+          .then((_) => _depot.effacer(EcranDemineur.jeu));
     }
   }
 
@@ -156,6 +179,7 @@ class _EtatEcran extends State<EcranDemineur> with WidgetsBindingObserver {
   void _recommencer() {
     _partie = PartieDemineur(widget.niveau);
     _duree = Duration.zero;
+    _numero = _nouveauNumero();
     _version++;
     _vue.value = Matrix4.identity();
     _reglerChrono();
