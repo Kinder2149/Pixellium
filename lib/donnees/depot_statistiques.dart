@@ -7,6 +7,7 @@ typedef Statistiques = ({
   int jouees,
   int gagnees,
   Map<String, Duration> records,
+  Map<String, int> scores,
 });
 
 /// Statistiques gardées sur le téléphone, une entrée par jeu.
@@ -59,6 +60,7 @@ class DepotStatistiques {
         for (final r in records.entries)
           r.key: Duration(milliseconds: r.value as int),
       },
+      scores: (d['scores'] as Map<String, dynamic>? ?? {}).cast<String, int>(),
     );
   });
 
@@ -76,18 +78,25 @@ class DepotStatistiques {
   });
 
   /// Partie gagnée ou perdue (l'abandon est une défaite). [niveau] et [duree]
-  /// servent au meilleur temps d'une victoire.
+  /// servent au meilleur temps d'une victoire, [niveau] et [score] au meilleur
+  /// score de toute partie terminée.
   Future<void> terminer(
     String jeu,
     int partie, {
     required bool gagnee,
     String? niveau,
     Duration? duree,
+    int? score,
   }) => _aSonTour(() async {
     final d = await _donnees(jeu);
     if (d['finie'] == partie) return;
     _compterDebut(d, partie);
     d['finie'] = partie;
+    if (niveau != null && score != null && score > 0) {
+      final scores = d['scores'] as Map<String, dynamic>? ?? {};
+      if (score > (scores[niveau] as int? ?? 0)) scores[niveau] = score;
+      d['scores'] = scores;
+    }
     if (gagnee) {
       d['gagnees'] = (d['gagnees'] as int? ?? 0) + 1;
       if (niveau != null && duree != null) {

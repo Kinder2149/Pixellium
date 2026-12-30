@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../donnees/depot_statistiques.dart';
 import '../jeux/demineur/ecran_demineur.dart';
 import '../jeux/demineur/regles.dart';
+import '../jeux/solitaire/ecran_solitaire.dart';
 import 'ecran_parametres.dart';
 import 'pixels.dart';
 import 'theme.dart';
@@ -20,11 +21,8 @@ class EcranStatistiques extends StatefulWidget {
 class _EtatStatistiques extends State<EcranStatistiques> {
   static const _depot = DepotStatistiques();
 
-  // Le Solitaire s'enregistrera sous ce nom aux étapes 6 et 7.
-  static const _solitaire = 'solitaire';
-
   late final _lecture = (
-    _depot.lire(_solitaire),
+    _depot.lire(EcranSolitaire.jeu),
     _depot.lire(EcranDemineur.jeu),
   ).wait;
 
@@ -53,10 +51,15 @@ class _EtatStatistiques extends State<EcranStatistiques> {
                   logo: Dessins.solitaire,
                   couleur: CouleursJeux.solitaire,
                   chiffres: chiffres.$1,
-                  // Les scores viendront avec le jeu (étape 7).
-                  meilleurs: const [
-                    ('Meilleur score, 1 carte', 'aucun'),
-                    ('Meilleur score, 3 cartes', 'aucun'),
+                  meilleurs: [
+                    (
+                      'Meilleur score, 1 carte',
+                      '${chiffres.$1.scores['1'] ?? 'aucun'}',
+                    ),
+                    (
+                      'Meilleur score, 3 cartes',
+                      '${chiffres.$1.scores['3'] ?? 'aucun'}',
+                    ),
                   ],
                 ),
                 _Jeu(
@@ -102,7 +105,7 @@ class _Jeu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = Palette.de(context);
-    final (:jouees, :gagnees, records: _) = chiffres;
+    final (:jouees, :gagnees, records: _, scores: _) = chiffres;
     final part = jouees == 0 ? 0 : (100 * gagnees / jouees).round();
 
     Widget grosPixels(String mot, double pixel) => TextePixel(

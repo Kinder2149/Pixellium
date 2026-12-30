@@ -46,3 +46,10 @@
 - Cartes, piles et gestes dans `lib/jeux/cartes/`, réutilisables en mission 2 ; dessins originaux.
 - La partie n'est pas encore gardée quand on quitte l'écran ; points, temps, coups, reprise, statistiques et animation : étape 7.
 - Preuve : analyse sans problème, 93 tests verts (règles, gestes, 320x568), captures `build/captures/solitaire_*`.
+
+## 2026-12-30 — Mission 1, étape 7 : Solitaire, points, reprise, statistiques, victoire
+- Points, temps et coups affichés (+10 carte montée, +5 posée depuis la pioche, +5 retournée, −15 redescendue, jamais sous zéro) ; l'annulation reprend les points.
+- Partie gardée à chaque coup et reprise avec son réglage 1 ou 3 cartes ; chrono arrêté hors de l'écran ; abandon averti et compté en défaite.
+- Meilleur score séparé pour 1 et 3 cartes (toute partie terminée, abandon compris) ; cascade de cartes à la victoire, abrégée d'un appui ; signe « : » ajouté au lettrage.
+- Preuve : analyse sans problème, tests verts (barème, reprise simulée, scores, animation), captures `build/captures/solitaire_*`.
+- Note pour la clôture, à demander à Kinder : le meilleur score du Solitaire compte aussi les parties abandonnées ; le limiter aux parties gagnées ?

@@ -24,6 +24,8 @@ PartieSolitaire monter(
   Map<int, int> cachees = const {},
   int tirage = 1,
   int reste = PartieSolitaire.pioche,
+  int points = 0,
+  int coups = 0,
 }) {
   final listes = List.generate(
     PartieSolitaire.nombrePiles,
@@ -44,7 +46,8 @@ PartieSolitaire monter(
             ? listes[i].length
             : (cachees[i] ?? 0) + (i == reste ? autres.length : 0),
     ],
-    'historique': <List<int>>[],
+    'points': points,
+    'historique': List.generate(coups, (_) => [0, 1, 1, 0, 0]),
   })!;
 }
 

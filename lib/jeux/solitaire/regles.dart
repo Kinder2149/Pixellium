@@ -5,20 +5,34 @@ import 'dart:math';
 
 import '../cartes/cartes.dart';
 
-/// Un coup, gardé pour pouvoir l'annuler (et, plus tard, compter les points).
+/// Un coup, gardé pour pouvoir l'annuler et compter les points.
 class Coup {
-  const Coup(this.de, this.vers, this.nombre, {this.retournee = false});
+  const Coup(
+    this.de,
+    this.vers,
+    this.nombre, {
+    this.retournee = false,
+    this.points = 0,
+  });
 
   final int de, vers, nombre;
 
   /// Le coup a découvert la carte restée sur la colonne de départ.
   final bool retournee;
 
-  List<int> enDonnees() => [de, vers, nombre, retournee ? 1 : 0];
+  /// Points réellement gagnés ou perdus : ce que l'annulation reprend.
+  final int points;
+
+  List<int> enDonnees() => [de, vers, nombre, retournee ? 1 : 0, points];
 }
 
 class PartieSolitaire {
-  PartieSolitaire._(this.tirage, this.piles, this.historique);
+  PartieSolitaire._(
+    this.tirage,
+    this.piles,
+    this.historique, [
+    this.points = 0,
+  ]);
 
   /// Distribution : sept colonnes de 1 à 7 cartes, seule la dernière visible ;
   /// le reste à la pioche.
@@ -47,6 +61,9 @@ class PartieSolitaire {
   final int tirage;
   final List<Pile> piles;
   final List<Coup> historique;
+
+  /// Jamais sous zéro.
+  int points;
 
   static bool estFondation(int pile) =>
       pile >= premiereFondation && pile < premiereColonne;
@@ -96,7 +113,17 @@ class PartieSolitaire {
     source.cartes.removeRange(index, source.longueur);
     final retourne = !source.vide && source.cachees == source.longueur;
     if (retourne) source.cachees--;
-    historique.add(Coup(de, vers, nombre, retournee: retourne));
+    // Carte montée, posée depuis la pioche, redescendue, retournée.
+    final avant = points;
+    final gain =
+        (estFondation(vers) ? 10 : 0) +
+        (de == defausse && estColonne(vers) ? 5 : 0) -
+        (estFondation(de) ? 15 : 0) +
+        (retourne ? 5 : 0);
+    points = max(0, points + gain);
+    historique.add(
+      Coup(de, vers, nombre, retournee: retourne, points: points - avant),
+    );
     return true;
   }
 
@@ -147,6 +174,7 @@ class PartieSolitaire {
   bool annuler() {
     if (historique.isEmpty) return false;
     final coup = historique.removeLast();
+    points -= coup.points;
     final de = piles[coup.de], vers = piles[coup.vers];
     if (coup.de == pioche) {
       _passer(vers, de, coup.nombre);
@@ -165,6 +193,7 @@ class PartieSolitaire {
 
   Map<String, dynamic> enDonnees() => {
     'tirage': tirage,
+    'points': points,
     'piles': [
       for (final p in piles) [for (final c in p.cartes) c.id],
     ],
@@ -205,8 +234,10 @@ class PartieSolitaire {
               c[1] as int,
               c[2] as int,
               retournee: c[3] == 1,
+              points: c[4] as int,
             ),
         ],
+        max(0, donnees['points'] as int? ?? 0),
       );
     } on TypeError {
       return null;

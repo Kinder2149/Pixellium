@@ -84,15 +84,32 @@ void main() {
         },
         cachees: {8: 2, 9: 3, 10: 4, 11: 5, 12: 4},
         tirage: 3,
+        points: 85,
+        coups: 31,
       );
-      await montrer('solitaire_en_cours$nom', EcranSolitaire(3, reprise: partie));
+      await montrer(
+        'solitaire_en_cours$nom',
+        EcranSolitaire(3, reprise: partie, duree: const Duration(seconds: 207)),
+      );
       final gagnee = monter({
         2: suite('♥'),
         3: suite('♠'),
         4: suite('♦'),
         5: suite('♣'),
       });
-      await montrer('solitaire_gagnee$nom', EcranSolitaire(1, reprise: gagnee));
+      t
+          .state<NavigatorState>(find.byType(Navigator))
+          .push(
+            PageRouteBuilder<void>(
+              pageBuilder: (_, _, _) => EcranSolitaire(1, reprise: gagnee),
+            ),
+          );
+      await t.pump();
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 2200));
+      await capturer(t, 'solitaire_cascade$nom');
+      await t.pumpAndSettle();
+      await capturer(t, 'solitaire_gagnee$nom');
     });
   }
 

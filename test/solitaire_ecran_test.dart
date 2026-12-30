@@ -93,6 +93,11 @@ void main() {
       expect(find.text(detail), findsOneWidget);
       await t.tap(find.text('Distribuer'));
       await t.pumpAndSettle();
+      // La partie du premier tour attend : abandon confirmé.
+      if (libelle != null) {
+        await t.tap(find.text('Nouvelle partie').last);
+        await t.pumpAndSettle();
+      }
       await _appuyer(t, t.getCenter(_place(0)));
       expect(_partie(t).piles[_d].longueur, nombre);
       await t.binding.handlePopRoute();

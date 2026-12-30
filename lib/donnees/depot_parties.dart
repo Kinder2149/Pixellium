@@ -37,6 +37,8 @@ class DepotParties {
         jeu,
         numero(partie),
         gagnee: false,
+        niveau: partie['niveau'] as String?,
+        score: partie['points'] as int?,
       );
     }
     await effacer(jeu);

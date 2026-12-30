@@ -1,9 +1,11 @@
 import 'package:flutter/widgets.dart';
 
+import '../../donnees/depot_parties.dart';
 import '../../ui/ecran_depart.dart';
 import '../../ui/pixels.dart';
 import '../../ui/theme.dart';
 import 'ecran_solitaire.dart';
+import 'regles.dart';
 
 /// Départ du Solitaire : pas de niveau, le tirage vient des paramètres.
 class DepartSolitaire extends StatelessWidget {
@@ -26,8 +28,23 @@ class DepartSolitaire extends StatelessWidget {
           ecran: (_) => EcranSolitaire(tirage),
         ),
       ],
-      // La partie n'est pas encore gardée (étape 7).
-      reprise: (_) => null,
+      reprise: _reprise,
+    );
+  }
+
+  static Reprise? _reprise(Map<String, dynamic> donnees) {
+    final partie = PartieSolitaire.depuis(donnees);
+    if (partie == null || partie.gagnee) return null;
+    final duree = Duration(milliseconds: donnees['duree'] as int? ?? 0);
+    final cartes = partie.tirage == 1 ? '1 carte' : '3 cartes';
+    return (
+      resume: '$cartes, ${temps(duree)}, ${partie.points} points',
+      ecran: (_) => EcranSolitaire(
+        partie.tirage,
+        reprise: partie,
+        duree: duree,
+        numero: DepotParties.numero(donnees),
+      ),
     );
   }
 }
