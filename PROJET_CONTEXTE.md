@@ -13,7 +13,13 @@
 
 ```
 STATUT DU PROJET : Actif
-MISSION : aucune
+MISSION : Mission 1 bis, aides au jeu — Cadrage
+REPRISE
+  Fait : mission 1 close ; retour d'essai de Kinder transformé en plan (section 12).
+  Reste : validation du plan par Kinder, puis chantier ; ensuite mission 2 (section 9).
+  Prochaine action : obtenir « Je valide » sur la section 12, puis passer à « Plan prêt ».
+  Branche : main (branche mission-1-bis à créer au chantier)
+  Date : 2026-12-30
 SERVICES : section 2
 IDÉES PARQUÉES :
   - V2 : Pinball 3D, Reversi, Mahjong, Échecs, SkiFree
@@ -161,3 +167,19 @@ Tests N1 à chaque étape (section 11). Banc : `outils/banc.py`, sans parcours s
 ## 11. PLAN DE LA MISSION 1, validé par Kinder le 2026-12-30
 
 Mission close le 2026-12-30. Plan et critères : `archives/mission-1.md`.
+
+---
+
+## 12. PLAN DE LA MISSION 1 BIS (aides au jeu), à valider par Kinder
+
+> Origine : essai de Kinder, deux parties de Solitaire bloquées. Preuve de chaque étape : N1. Aucun paquet en plus.
+
+1. **Solitaire : cartes restantes, conseil, mélange.** Niveau S, design touché.
+   Critère : le nombre de cartes restant dans la pioche est affiché ; « Conseil » met en évidence une carte à jouer et sa destination (ou la pioche), et dit quand il n'y a plus aucun coup utile ; « Mélanger » mélange les cartes de la pioche et de la défausse, sans toucher à la table, sans limite, sans changer les points, et s'annule comme un coup.
+2. **Aide « ? » au Solitaire et au Démineur.** Niveau S, design touché.
+   Critère : un « ? » sur chaque écran de jeu ouvre une explication courte (but, gestes, boutons) ; le chronomètre s'arrête pendant la lecture ; fermer rend la partie telle quelle.
+3. **Clôture** (`3_CHANTIER.md` §5). Niveau S.
+
+**Limite connue** : mélanger la pioche ne débloque pas toujours une partie ; en tirage 1 carte, toutes les cartes sont déjà accessibles, le mélange n'y change presque rien.
+
+**Critère de fin** : sur mon téléphone, je vois le nombre de cartes de la pioche, j'obtiens un conseil, je mélange la pioche, et j'ouvre l'aide dans les deux jeux.
