@@ -10,3 +10,6 @@ key.properties
 *.keystore
 .env
 graphify-out/
+*.log
+*.apk
+*.aab
