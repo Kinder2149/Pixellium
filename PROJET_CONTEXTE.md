@@ -13,13 +13,13 @@
 
 ```
 STATUT DU PROJET : Actif
-MISSION : Mission 1, accueil, Solitaire et Démineur — En chantier
+MISSION : Mission 1, accueil, Solitaire et Démineur — En attente de ton test
 ÉTAPE : 10/10 — Clôture — S — En cours
 REPRISE
-  Fait : étapes 1 à 8 et clôture technique sur mission-1 ; banc vert (104 tests, outils\banc.py) ; vérification finale sans critère échoué ; APK à jour (build\app\outputs\flutter-apk\app-release.apk) ; étape 9 (easter egg) sortie, non tranchée.
-  Reste : fusion sur accord écrit, essai de Kinder sur téléphone (dont sons réels et musique qui continue), validation écrite.
-  Prochaine action : sur accord écrit de Kinder, fusionner mission-1 dans main et passer en « En attente de ton test » ; lui poser les points ouverts du CHANGELOG.
-  Branche : mission-1, dépôt privé Kinder2149/Pixelium ; fusion sur accord écrit
+  Fait : mission 1 codée, vérifiée sans critère échoué et fusionnée dans main ; banc vert (104 tests, outils\banc.py) ; APK à jour (build\app\outputs\flutter-apk\app-release.apk).
+  Reste : essai de Kinder sur téléphone (dont sons réels et musique qui continue), validation écrite ; points ouverts au CHANGELOG.
+  Prochaine action : attendre le retour d'essai de Kinder ; retour à corriger = mode retouche (R83) ; validation écrite = clore la mission (R41).
+  Branche : main ; mission-1 fusionnée et supprimée
   Date : 2026-12-30
 SERVICES : section 2
 IDÉES PARQUÉES :
@@ -58,7 +58,7 @@ IDÉES PARQUÉES :
 **✅ Stables**
 - aucune (mission 1 pas encore essayée en entier par Kinder)
 
-**🚧 En cours** (mission 1, codée et vérifiée, en attente de fusion et d'essai)
+**🚧 En cours** (mission 1, fusionnée, en attente de l'essai de Kinder)
 - Accueil, paramètres, statistiques, Solitaire, Démineur, bruitages
 
 **❌ Bugs connus**
@@ -146,7 +146,7 @@ Pour tous les jeux : parties jouées, parties gagnées, pourcentage de victoires
 
 **Graphify :** absent (à créer si Kinder le décide)
 **Objectif de la session :** clôture de la mission 1 (2026-12-30)
-**Résultat fin de session :** banc vert, vérification finale sans échec, branche envoyée ; fusion en attente
+**Résultat fin de session :** banc vert, vérification finale sans échec, mission fusionnée ; essai de Kinder en attente
 
 ---
 
