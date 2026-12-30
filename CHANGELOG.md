@@ -85,3 +85,6 @@
 
 ## 2026-12-30 — Mission 1 : fusion
 - Fusion de `mission-1` dans `main` sur accord écrit de Kinder ; mission « En attente de ton test ».
+
+## 2026-12-30 — Mission 1 close
+- Accueil, paramètres, statistiques, Solitaire, Démineur et bruitages : validation écrite de Kinder (« Je valide »). Détail : `archives/mission-1.md`.
