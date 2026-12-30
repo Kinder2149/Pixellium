@@ -56,7 +56,11 @@ void main() {
   test("la version livrée ne demande aucune permission", () {
     final manifeste = File('android/app/src/main/AndroidManifest.xml')
         .readAsStringSync();
-    expect(manifeste, isNot(contains('uses-permission')));
+    // Une ligne `tools:node="remove"` retire une permission : elle est permise.
+    final demandees = RegExp(r'<uses-permission[^>]*>')
+        .allMatches(manifeste)
+        .where((m) => !m[0]!.contains('tools:node="remove"'));
+    expect(demandees, isEmpty);
     expect(manifeste, contains('android:label="Pixelium"'));
   });
 }

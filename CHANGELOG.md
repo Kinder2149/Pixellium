@@ -60,3 +60,19 @@
 - Autorisation « état du réseau » apportée par le lecteur de sons retirée de la version livrée.
 - Preuve : analyse sans problème, 104 tests verts, captures dans `build/captures`, APK construit.
 - Étape 9 (easter egg) sortie de la mission 1 : contenu non tranché (plan, section 11).
+
+## 2026-12-30 — Mission 1, étape 10 : Clôture, avant vérification
+- APK release à jour ; seule permission : celle, interne, qu'Android ajoute à toute app (aucun accès réseau).
+- Banc créé (`outils/banc.py`, sans paquet ajouté) : analyse et tous les tests, résumé dans `build/banc/resume.md` ; verdict vert, 104 tests.
+- Correction d'un test (pas de l'app) : « aucune permission » refusait aussi la ligne de l'étape 8 qui en retire une ; le banc l'a vu rouge au premier passage.
+- Contrôle rapide sur émulateur (lecture seule, mode avion) : l'app se lance, l'accueil s'affiche, une partie de Solitaire s'ouvre.
+- Fichiers hors périmètre : aucun. Prompt de vérification : `build/banc/PROMPT_VERIFICATION.md`.
+
+### Points ouverts pour Kinder
+- Le meilleur score du Solitaire compte aussi les parties abandonnées : le limiter aux parties gagnées ?
+- Cartes : la Dame (« D ») ressemble à un 0 et le Valet (« V ») à un U en gros pixels ; à juger sur le téléphone.
+- À essayer sur le téléphone : les sons, et la musique en cours qui doit continuer.
+- Avant publication : version affichée 0.1.0 (maquette : 1.0.0) ; mentions légales sans éditeur ni contact.
+- Démineur Débutant : barre des compteurs 8 px plus large que la grille (note de l'étape 3).
+- Graphify absent du projet (carte du code non mise à jour, C6) : le créer avec `/graphify` ?
+- Le banc n'a ni parcours sur émulateur (paquet `integration_test` à autoriser) ni mode démonstration avec données de test.
