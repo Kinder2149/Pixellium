@@ -10,3 +10,9 @@
 - Maquette des autres écrans de la mission 1 créée (`maquettes/ecrans.html`).
 - Plan de la mission 1, critères, maquettes, deux paquets et dépôt GitHub privé validés par Kinder : « Plan prêt ».
 - Aucun code.
+
+## 2026-12-30 — Mission 1, étape 1 : Accueil
+- Projet Flutter créé (Android seul, `com.kinder2149.pixelium`, sans permission réseau dans la version livrée).
+- Accueil de la maquette avec Solitaire et Démineur, sombre ou clair selon le téléphone ; dessins et lettrage en gros pixels, icône originale.
+- Sans le paquet `material_ui` du modèle Flutter (non autorisé) : composants de base du SDK seuls.
+- Preuve : analyse sans problème, 13 tests verts (petits écrans, texte agrandi), captures dans `build/captures`.
