@@ -16,3 +16,8 @@
 - Accueil de la maquette avec Solitaire et Démineur, sombre ou clair selon le téléphone ; dessins et lettrage en gros pixels, icône originale.
 - Sans le paquet `material_ui` du modèle Flutter (non autorisé) : composants de base du SDK seuls.
 - Preuve : analyse sans problème, 13 tests verts (petits écrans, texte agrandi), captures dans `build/captures`.
+
+## 2026-12-30 — Mission 1, étape 2 : Paramètres
+- Écran ouvert depuis l'accueil : apparence « Téléphone », sombre ou clair (appliquée tout de suite et gardée après fermeture ; mode du téléphone au premier lancement), mentions légales et version 0.1.0.
+- Paquet `shared_preferences` ajouté (autorisé). « Sons » et « cartes tirées » de la maquette viendront avec les étapes 8 et 6 ; pas d'easter egg.
+- Preuve : analyse sans problème, 25 tests verts (redémarrage simulé, petits écrans, texte agrandi), captures dans `build/captures`.

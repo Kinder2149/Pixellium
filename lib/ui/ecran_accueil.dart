@@ -1,6 +1,6 @@
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import 'ecran_parametres.dart';
 import 'pixels.dart';
 import 'theme.dart';
 
@@ -8,44 +8,8 @@ class EcranAccueil extends StatelessWidget {
   const EcranAccueil({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final palette = Palette.de(context);
-    final clairSurFond = palette.luminosite == Brightness.dark;
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value:
-          (clairSurFond
-                  ? SystemUiOverlayStyle.light
-                  : SystemUiOverlayStyle.dark)
-              .copyWith(
-                statusBarColor: const Color(0x00000000),
-                systemNavigationBarColor: palette.fond,
-              ),
-      child: ColoredBox(
-        color: palette.fond,
-        child: DefaultTextStyle(
-          style: TextStyle(
-            fontFamily: 'Roboto',
-            color: palette.doux,
-            fontSize: 15,
-          ),
-          textAlign: TextAlign.center,
-          child: SafeArea(
-            child: CustomScrollView(
-              slivers: [
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: Padding(
-                    padding: const EdgeInsets.all(18),
-                    child: _Contenu(palette),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      FondPixelium(child: _Contenu(Palette.de(context)));
 }
 
 class _Contenu extends StatelessWidget {
@@ -58,8 +22,9 @@ class _Contenu extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Les statistiques et les paramètres s'ouvriront aux étapes 2 et 5.
+        // Les statistiques s'ouvriront à l'étape 5.
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             DessinPixel(
@@ -68,15 +33,20 @@ class _Contenu extends StatelessWidget {
               couleur: palette.doux,
               nom: 'Statistiques',
             ),
-            DessinPixel(
-              Dessins.reglages,
-              pixel: 2,
-              couleur: palette.doux,
+            BoutonPixel(
               nom: 'Paramètres',
+              alignement: Alignment.topRight,
+              action: () =>
+                  Navigator.of(context).pushNamed(EcranParametres.route),
+              child: DessinPixel(
+                Dessins.reglages,
+                pixel: 2,
+                couleur: palette.doux,
+                nom: 'Paramètres',
+              ),
             ),
           ],
         ),
-        const SizedBox(height: 22),
         Center(
           child: TextePixel(
             'PIXELIUM',

@@ -1,4 +1,7 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+
+import '../donnees/depot_reglages.dart';
 
 /// Couleurs de la charte (maquettes/accueil.html).
 class Palette {
@@ -35,11 +38,76 @@ class Palette {
     bandeau: Color(0xFFE4DAC4),
   );
 
-  /// Palette selon le mode du téléphone.
+  /// Palette selon le réglage d'apparence. Réservée à l'accueil, aux
+  /// paramètres et aux statistiques : les écrans de jeu gardent leurs couleurs.
   static Palette de(BuildContext context) =>
-      MediaQuery.platformBrightnessOf(context) == Brightness.dark
-      ? sombre
-      : clair;
+      switch (Reglages.de(context).apparence) {
+        Apparence.sombre => sombre,
+        Apparence.clair => clair,
+        Apparence.telephone =>
+          MediaQuery.platformBrightnessOf(context) == Brightness.dark
+              ? sombre
+              : clair,
+      };
+}
+
+/// Met les réglages à portée de tous les écrans.
+class Reglages extends InheritedNotifier<DepotReglages> {
+  const Reglages({
+    super.key,
+    required DepotReglages depot,
+    required super.child,
+  }) : super(notifier: depot);
+
+  static DepotReglages de(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<Reglages>()!.notifier!;
+}
+
+/// Fond commun des écrans qui suivent le réglage d'apparence : couleurs,
+/// barres du téléphone, texte par défaut et défilement si la place manque.
+class FondPixelium extends StatelessWidget {
+  const FondPixelium({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = Palette.de(context);
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value:
+          (palette.luminosite == Brightness.dark
+                  ? SystemUiOverlayStyle.light
+                  : SystemUiOverlayStyle.dark)
+              .copyWith(
+                statusBarColor: const Color(0x00000000),
+                systemNavigationBarColor: palette.fond,
+              ),
+      child: ColoredBox(
+        color: palette.fond,
+        child: DefaultTextStyle(
+          style: TextStyle(
+            fontFamily: 'Roboto',
+            color: palette.doux,
+            fontSize: 15,
+          ),
+          textAlign: TextAlign.center,
+          child: SafeArea(
+            child: CustomScrollView(
+              slivers: [
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+                    child: child,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// Couleurs des jeux, identiques en sombre et en clair.

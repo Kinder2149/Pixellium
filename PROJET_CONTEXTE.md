@@ -14,7 +14,7 @@
 ```
 STATUT DU PROJET : Actif
 MISSION : Mission 1, accueil, Solitaire et Démineur — En chantier
-ÉTAPE : 2/10 — Paramètres — S — En cours
+ÉTAPE : 3/10 — Démineur jouable — S — En cours
 REPRISE
   Fait : phases 1 à 4 ; plan de la mission 1, critères et maquettes validés par Kinder le 2026-12-30 (« Je valide »), avec les paquets `shared_preferences` et `just_audio` et un dépôt GitHub privé ; aucun code.
   Reste : le chantier, étapes 1 à 10 (section 11) ; easter egg (étape 9) en attente du retour de Kinder, ne pas le relancer ; proposition faite : sept appuis sur le numéro de version font rebondir les logos en cascade.

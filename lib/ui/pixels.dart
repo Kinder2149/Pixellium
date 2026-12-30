@@ -65,6 +65,15 @@ abstract final class Dessins {
     '.....CC.....',
   ];
 
+  static const retour = [
+    '....CC',
+    '..CCC.',
+    'CCCC..',
+    'CCCC..',
+    '..CCC.',
+    '....CC',
+  ];
+
   static const statistiques = [
     '.........CCC',
     '.........CCC',
@@ -86,6 +95,7 @@ const _lettres = <String, String>{
   'A': '01110 10001 10001 11111 10001 10001 10001',
   'D': '11110 10001 10001 10001 10001 10001 11110',
   'E': '11111 10000 10000 11110 10000 10000 11111',
+  'G': '01111 10000 10000 10111 10001 10001 01111',
   'I': '111 010 010 010 010 010 111',
   'L': '10000 10000 10000 10000 10000 10000 11111',
   'M': '10001 11011 10101 10101 10001 10001 10001',
@@ -187,16 +197,18 @@ class _PeintreTexte extends CustomPainter {
     var x = 0;
     for (final lettre in mot.split('')) {
       // Deux lignes libres au-dessus des lettres, pour l'accent.
-      final lignes = _lettres[lettre == 'É' ? 'E' : lettre]!.split(' ');
+      final accent = 'ÉÈ'.contains(lettre);
+      final lignes = _lettres[accent ? 'E' : lettre]!.split(' ');
       for (var y = 0; y < lignes.length; y++) {
         for (var i = 0; i < lignes[y].length; i++) {
           if (lignes[y][i] == '1') _points.add(Offset(x + i + 0.0, y + 2.0));
         }
       }
-      if (lettre == 'É') {
+      if (accent) {
+        final debut = lettre == 'É' ? 2 : 1;
         _points
-          ..add(Offset(x + 3, 0))
-          ..add(Offset(x + 2, 0));
+          ..add(Offset(x + debut + 0.0, 0))
+          ..add(Offset(x + debut + 1.0, 0));
       }
       x += lignes.first.length + 1;
     }
@@ -235,4 +247,38 @@ class _PeintreTexte extends CustomPainter {
   @override
   bool shouldRepaint(_PeintreTexte ancien) =>
       ancien.mot != mot || ancien.couleur != couleur || ancien.ombre != ombre;
+}
+
+/// Zone d'appui d'au moins 48 points autour d'un dessin.
+class BoutonPixel extends StatelessWidget {
+  const BoutonPixel({
+    super.key,
+    required this.nom,
+    required this.action,
+    required this.child,
+    this.alignement = Alignment.center,
+  });
+
+  final String nom;
+  final VoidCallback action;
+  final Widget child;
+  final Alignment alignement;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: nom,
+      excludeSemantics: true,
+      onTap: action,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: action,
+        child: SizedBox.square(
+          dimension: 48,
+          child: Align(alignment: alignement, child: child),
+        ),
+      ),
+    );
+  }
 }
