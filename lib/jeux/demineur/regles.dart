@@ -34,6 +34,38 @@ class PartieDemineur {
 
   var etat = Etat.neuve;
 
+  /// Ce qu'il faut garder d'une partie commencée pour la reprendre.
+  Map<String, dynamic> enDonnees() => {
+    'niveau': niveau.name,
+    'mines': mines.toList(),
+    'ouvertes': ouvertes.toList(),
+    'drapeaux': drapeaux.toList(),
+  };
+
+  /// Partie en cours relue de [enDonnees] ; null si les données sont fausses.
+  static PartieDemineur? depuis(Map<String, dynamic> donnees) {
+    final niveau = Niveau.values.asNameMap()[donnees['niveau']];
+    if (niveau == null) return null;
+    Iterable<int>? cases(String nom) {
+      final liste = donnees[nom];
+      if (liste is! List) return null;
+      final valables = liste.every(
+        (i) => i is int && i >= 0 && i < niveau.cases,
+      );
+      return valables ? liste.cast<int>() : null;
+    }
+
+    final mines = cases('mines'),
+        ouvertes = cases('ouvertes'),
+        drapeaux = cases('drapeaux');
+    if (mines == null || ouvertes == null || drapeaux == null) return null;
+    return PartieDemineur(niveau)
+      ..mines.addAll(mines)
+      ..ouvertes.addAll(ouvertes)
+      ..drapeaux.addAll(drapeaux)
+      ..etat = Etat.enCours;
+  }
+
   bool get finie => etat == Etat.gagnee || etat == Etat.perdue;
 
   int get minesRestantes => niveau.mines - drapeaux.length;

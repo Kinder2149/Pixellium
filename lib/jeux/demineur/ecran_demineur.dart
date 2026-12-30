@@ -7,7 +7,10 @@ import 'dart:math';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../donnees/depot_parties.dart';
+import '../../ui/ecran_depart.dart';
 import '../../ui/pixels.dart';
+import '../../ui/theme.dart';
 import 'regles.dart';
 
 const _gris = Color(0xFFC4C6CE);
@@ -32,9 +35,21 @@ const _chiffres = [
 ];
 
 class EcranDemineur extends StatefulWidget {
-  const EcranDemineur(this.niveau, {super.key});
+  const EcranDemineur(
+    this.niveau, {
+    super.key,
+    this.reprise,
+    this.duree = Duration.zero,
+  });
+
+  /// Nom sous lequel la partie est gardée.
+  static const jeu = 'demineur';
 
   final Niveau niveau;
+
+  /// Partie en attente à reprendre, et son temps de jeu.
+  final PartieDemineur? reprise;
+  final Duration duree;
 
   @override
   State<EcranDemineur> createState() => _EtatEcran();
@@ -43,8 +58,12 @@ class EcranDemineur extends StatefulWidget {
 class _EtatEcran extends State<EcranDemineur> with WidgetsBindingObserver {
   static const _pas = Duration(milliseconds: 100);
 
-  late PartieDemineur _partie = PartieDemineur(widget.niveau);
-  var _duree = Duration.zero;
+  static const _depot = DepotParties();
+
+  late PartieDemineur _partie = widget.reprise ?? PartieDemineur(widget.niveau);
+  late var _duree = widget.duree;
+  // Arrêt du chronomètre pendant l'avertissement et quand on quitte l'écran.
+  var _enPause = false;
   Timer? _chrono;
   var _auPremierPlan = true;
   var _version = 0;
@@ -63,12 +82,27 @@ class _EtatEcran extends State<EcranDemineur> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     final etat = WidgetsBinding.instance.lifecycleState;
     _auPremierPlan = etat == null || etat == AppLifecycleState.resumed;
+    _reglerChrono();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState etat) {
     _auPremierPlan = etat == AppLifecycleState.resumed;
     _reglerChrono();
+    if (!_auPremierPlan) _garder();
+  }
+
+  /// Enregistre la partie commencée ; terminée, il n'y a plus rien à reprendre.
+  /// L'app peut être tuée à tout moment : appelé à chaque coup.
+  void _garder() {
+    if (_partie.etat == Etat.enCours) {
+      _depot.enregistrer(EcranDemineur.jeu, {
+        ..._partie.enDonnees(),
+        'duree': _duree.inMilliseconds,
+      });
+    } else if (_partie.finie) {
+      _depot.effacer(EcranDemineur.jeu);
+    }
   }
 
   @override
@@ -81,7 +115,7 @@ class _EtatEcran extends State<EcranDemineur> with WidgetsBindingObserver {
 
   /// Le chronomètre tourne pendant une partie commencée, au premier plan.
   void _reglerChrono() {
-    if (_partie.etat == Etat.enCours && _auPremierPlan) {
+    if (_partie.etat == Etat.enCours && _auPremierPlan && !_enPause) {
       _chrono ??= Timer.periodic(_pas, (_) {
         final avant = _duree.inSeconds;
         _duree += _pas;
@@ -99,7 +133,24 @@ class _EtatEcran extends State<EcranDemineur> with WidgetsBindingObserver {
     if (!_appuiFranc || !coup()) return;
     _version++;
     _reglerChrono();
+    _garder();
     setState(() {});
+  }
+
+  /// Le visage : en pleine partie, avertit avant de compter une défaite.
+  Future<void> _visage() async {
+    if (_enPause) return;
+    if (_partie.etat == Etat.enCours) {
+      _enPause = true;
+      _reglerChrono();
+      final oui = await confirmerAbandon(context, Palette.sombre);
+      if (!mounted) return;
+      _enPause = false;
+      if (!oui) return _reglerChrono();
+      await _depot.abandonner(EcranDemineur.jeu);
+      if (!mounted) return;
+    }
+    _recommencer();
   }
 
   void _recommencer() {
@@ -117,23 +168,32 @@ class _EtatEcran extends State<EcranDemineur> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark.copyWith(
-        statusBarColor: const Color(0x00000000),
-        systemNavigationBarColor: _gris,
-      ),
-      child: ColoredBox(
-        color: _gris,
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _barre(),
-                const SizedBox(height: 10),
-                Expanded(child: _grille()),
-              ],
+    return PopScope(
+      // En quittant l'écran : le temps écoulé depuis le dernier coup est gardé.
+      onPopInvokedWithResult: (parti, _) {
+        if (!parti) return;
+        _enPause = true;
+        _reglerChrono();
+        _garder();
+      },
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.dark.copyWith(
+          statusBarColor: const Color(0x00000000),
+          systemNavigationBarColor: _gris,
+        ),
+        child: ColoredBox(
+          color: _gris,
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _barre(),
+                  const SizedBox(height: 10),
+                  Expanded(child: _grille()),
+                ],
+              ),
             ),
           ),
         ),
@@ -159,9 +219,9 @@ class _EtatEcran extends State<EcranDemineur> with WidgetsBindingObserver {
               button: true,
               label: 'Nouvelle partie',
               excludeSemantics: true,
-              onTap: _recommencer,
+              onTap: _visage,
               child: GestureDetector(
-                onTap: _recommencer,
+                onTap: _visage,
                 child: CustomPaint(
                   painter: const _Biseau(_gris, 3),
                   child: Padding(

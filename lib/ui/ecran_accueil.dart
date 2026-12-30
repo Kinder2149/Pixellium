@@ -119,94 +119,31 @@ class _BlocJeu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipPath(
-      clipper: const _CoinsPixel(),
-      child: CustomPaint(
-        painter: _Relief(couleur),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 142),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 18),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // Le nom écrit sous le dessin suffit au lecteur d'écran.
-                ExcludeSemantics(child: DessinPixel(logo, pixel: 4, nom: nom)),
-                const SizedBox(height: 14),
-                // Hauteur fixe : IntrinsicHeight ne mesure pas un CustomPaint
-                // rétréci.
-                SizedBox(
-                  height: 20,
-                  child: TextePixel(
-                    nom,
-                    pixel: 2,
-                    couleur: const Color(0xFFFFFFFF),
-                    ombre: const Color(0x73000000),
-                  ),
-                ),
-              ],
+    return BlocPixel(
+      couleur: couleur,
+      hauteur: 142,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 18),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Le nom écrit sous le dessin suffit au lecteur d'écran.
+            ExcludeSemantics(child: DessinPixel(logo, pixel: 4, nom: nom)),
+            const SizedBox(height: 14),
+            // Hauteur fixe : IntrinsicHeight ne mesure pas un CustomPaint
+            // rétréci.
+            SizedBox(
+              height: 20,
+              child: TextePixel(
+                nom,
+                pixel: 2,
+                couleur: const Color(0xFFFFFFFF),
+                ombre: const Color(0x73000000),
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );
   }
-}
-
-class _CoinsPixel extends CustomClipper<Path> {
-  const _CoinsPixel();
-
-  @override
-  Path getClip(Size size) {
-    final l = size.width, h = size.height;
-    return Path()..addPolygon([
-      const Offset(0, 12),
-      const Offset(4, 12),
-      const Offset(4, 4),
-      const Offset(12, 4),
-      const Offset(12, 0),
-      Offset(l - 12, 0),
-      Offset(l - 12, 4),
-      Offset(l - 4, 4),
-      Offset(l - 4, 12),
-      Offset(l, 12),
-      Offset(l, h - 12),
-      Offset(l - 4, h - 12),
-      Offset(l - 4, h - 4),
-      Offset(l - 12, h - 4),
-      Offset(l - 12, h),
-      Offset(12, h),
-      Offset(12, h - 4),
-      Offset(4, h - 4),
-      Offset(4, h - 12),
-      Offset(0, h - 12),
-    ], true);
-  }
-
-  @override
-  bool shouldReclip(_CoinsPixel ancien) => false;
-}
-
-/// Fond du bloc : liseré clair en haut, ombre en bas.
-class _Relief extends CustomPainter {
-  _Relief(this.couleur);
-
-  final Color couleur;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas
-      ..drawRect(Offset.zero & size, Paint()..color = couleur)
-      ..drawRect(
-        Rect.fromLTWH(0, 0, size.width, 4),
-        Paint()..color = const Color(0x47FFFFFF),
-      )
-      ..drawRect(
-        Rect.fromLTWH(0, size.height - 8, size.width, 8),
-        Paint()..color = const Color(0x47000000),
-      );
-  }
-
-  @override
-  bool shouldRepaint(_Relief ancien) => ancien.couleur != couleur;
 }

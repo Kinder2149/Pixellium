@@ -57,6 +57,30 @@ void main() {
     await capturer(t, 'demineur_perdue');
   });
 
+  for (final (nom, mode, taille) in [
+    ('sombre', Brightness.dark, const Size(360, 740)),
+    ('clair', Brightness.light, const Size(360, 740)),
+    ('petit', Brightness.dark, const Size(320, 568)),
+  ]) {
+    testWidgets('captures du départ $nom', (t) async {
+      await chargerPolices(t);
+      await ouvrir(t, mode: mode, taille: taille);
+      await t.tap(mot('DÉMINEUR'));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 350));
+      await capturer(t, 'depart_chargement_$nom');
+      await t.pumpAndSettle();
+      await choisir(t, Niveau.debutant);
+      await appuyer(t, 40);
+      await t.pump(const Duration(seconds: 161));
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      await capturer(t, 'depart_reprendre_$nom');
+      await choisir(t, Niveau.expert);
+      await capturer(t, 'depart_avertissement_$nom');
+    });
+  }
+
   for (final (nom, taille) in [
     ('expert', const Size(360, 740)),
     ('expert_petit', const Size(320, 568)),

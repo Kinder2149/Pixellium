@@ -28,3 +28,10 @@
 - Le visage relance le même niveau. La partie n'est pas encore gardée quand on quitte l'écran (étape 4).
 - Preuve : analyse sans problème, 49 tests verts (règles, gestes, petits écrans), captures dans `build/captures` conformes à la maquette.
 - Notes pour la clôture : version affichée 0.1.0 (maquette : 1.0.0) ; mentions légales sans éditeur ni contact (à décider avant publication) ; Démineur : l'avertissement de « Nouvelle partie » par le visage est à faire à l'étape 4 ; barre des compteurs 8 px plus large que la grille en Débutant.
+
+## 2026-12-30 — Mission 1, étape 4 : Départ de partie et reprise
+- Un clic sur le Démineur montre le chargement, puis « Reprendre » (seulement si une partie attend) ou « Nouvelle partie » avec le niveau.
+- La partie est gardée à chaque coup, au passage en arrière-plan et au retour ; reprise avec la même grille et le même temps ; partie finie : plus de « Reprendre ».
+- « Nouvelle partie » ou le visage en pleine partie avertit avant d'abandonner ; l'abandon passe par un seul endroit, où l'étape 5 comptera la défaite.
+- Écran de départ commun, réutilisable par le Solitaire. Une grille seulement marquée de drapeaux, sans case ouverte, n'est pas gardée.
+- Preuve : analyse sans problème, 63 tests verts (fermeture et réouverture simulées, 320x568), captures `build/captures/depart_*`.

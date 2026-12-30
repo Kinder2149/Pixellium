@@ -403,3 +403,91 @@ class BoutonPixel extends StatelessWidget {
     );
   }
 }
+
+/// Bloc de couleur en relief, aux coins découpés en marches de pixels.
+class BlocPixel extends StatelessWidget {
+  const BlocPixel({
+    super.key,
+    required this.couleur,
+    required this.hauteur,
+    required this.child,
+  });
+
+  final Color couleur;
+
+  /// Hauteur minimale.
+  final double hauteur;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipPath(
+      clipper: const _CoinsPixel(),
+      child: CustomPaint(
+        painter: _Relief(couleur),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: hauteur),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+class _CoinsPixel extends CustomClipper<Path> {
+  const _CoinsPixel();
+
+  @override
+  Path getClip(Size size) {
+    final l = size.width, h = size.height;
+    return Path()..addPolygon([
+      const Offset(0, 12),
+      const Offset(4, 12),
+      const Offset(4, 4),
+      const Offset(12, 4),
+      const Offset(12, 0),
+      Offset(l - 12, 0),
+      Offset(l - 12, 4),
+      Offset(l - 4, 4),
+      Offset(l - 4, 12),
+      Offset(l, 12),
+      Offset(l, h - 12),
+      Offset(l - 4, h - 12),
+      Offset(l - 4, h - 4),
+      Offset(l - 12, h - 4),
+      Offset(l - 12, h),
+      Offset(12, h),
+      Offset(12, h - 4),
+      Offset(4, h - 4),
+      Offset(4, h - 12),
+      Offset(0, h - 12),
+    ], true);
+  }
+
+  @override
+  bool shouldReclip(_CoinsPixel ancien) => false;
+}
+
+/// Fond du bloc : liseré clair en haut, ombre en bas.
+class _Relief extends CustomPainter {
+  _Relief(this.couleur);
+
+  final Color couleur;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas
+      ..drawRect(Offset.zero & size, Paint()..color = couleur)
+      ..drawRect(
+        Rect.fromLTWH(0, 0, size.width, 4),
+        Paint()..color = const Color(0x47FFFFFF),
+      )
+      ..drawRect(
+        Rect.fromLTWH(0, size.height - 8, size.width, 8),
+        Paint()..color = const Color(0x47000000),
+      );
+  }
+
+  @override
+  bool shouldRepaint(_Relief ancien) => ancien.couleur != couleur;
+}
